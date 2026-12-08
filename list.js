@@ -188,7 +188,8 @@ var data = {
 		{
 			name: "TEST",
 			dirs: [
-				"AR_Location"
+				"AR_Location",
+				"OtpuskiTest"
 			]
 		}
     ]
