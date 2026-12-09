@@ -7,10 +7,10 @@
     Access to the data is protected by the login and by the rules in firestore.rules.
 */
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY_HERE",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyAdqdgf6igEeB-UriyT_94x-CwhuKT5baE",
+  authDomain: "otpuski-a1sa.firebaseapp.com",
+  projectId: "otpuski-a1sa",
+  storageBucket: "otpuski-a1sa.firebasestorage.app",
+  messagingSenderId: "1095086497674",
+  appId: "1:1095086497674:web:36272cf6e06dd6c694f273"
 };
