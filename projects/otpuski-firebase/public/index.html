@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>График на отпуските</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFDklEQVR42r2XzY8U1RrGf++pUzUzVT1DMSCoC1hAIomjRhNgIkt2lxtNjF4vbkzudRhFFwr+DbpR1ASNnwsxOgqGiIP/gCvQhJvI9SuudEEcepBh7K6u6a5zXhfdXXRPj8iHw5ucpLpPpd7nvM/zfhwBhLbpXXfd8YDBPIPqJFDp2btRU6CGyCmPP3z27I+fd78tgAG4+85tbwSBmQbw3rMaZowBwDn/1jff/rAfIAD07ju3vRlFdrooCtd5V1YDgKp6772PonD7+nXjt81V52flnolte4wxJ533LQG7Ws77cEARGBN67/9pgAMdjsxNcN5LuwIHrKpOeu9F2nTcFBMIvPeo6qQVkbhXJCJyozwPiDgIghX3RSS2JSoRsiyj2WxeNwhVRUQYHR3t+29hYaF8jqKIkZERVBVoiw5jDFmW8eCDD7BjcieNrIExAgiqinqPlNHRfqmolqcKo4g8z3n98Os0m02896RpysGDB7DWMjQ8zFenT3PixOfEcYz3vg1ARGg2m+yc3MlDDz+GugYS2I6zoLM8UHSc6zJNheWvw6+9xOLiIpVKhTzPiZOYvY/tJYwikCFE4NixT0mS5HIEuiDq9TqtVp3FhUsYYwhDSyNr8N3337N16xbStWspWq2SIhGh1Wpx7tw55ufnOfHZCWZnT1KpVEqe1bcpiKKIytgYWZb1UWx7ORwaGiIME0ZHHWEYoqrsf+ppjh8/zu7du5n5+COstX18VqtVnvjvFBcuXCj57/LbK8Lu6lbDAQDGGM6fP88vP//E3K+/IiLkjZwsy5jaN8XWLVtotVqEYTigclUlqSSENqTVal2TcG27NjsqlQpvvfk2r77yGhMTE+zZ8w/u33U/Rz54nzhJQISsViuV3ntKEaFoFTSXmlhrB075lwBEBO89SRLz/PMHeeTRfxEnFYrmEktLSyxeujSQz72nd86RJAkbN26kWq1Sr9dXfHfFBtUNf61WY/rJaR7/zzSuKFhcuEie539aoESEoigYHx/n3ffe4dinR/n4kxk2b95Ms9m86ij0iXBkZATv83Z+dsTmnMNay/DwMHme94VeVRkaGmJiYgLnXLtmLBPgVUWga865gdOOpWvx3nPmzJkVq6SqlhX0Wp0PRKDv4yIYEWY+/JAjR45gjOHo0U8GIiAi1yS6K0aga9574jjmhRde5Llnn+Prr75mx/btJKOjOOcuo7e2zO3rBWGv1FjG146zadMm7rvvXqb2TZE3GqUjVeXixYsYY0oQcRzfGADvfSmm2u+/89T+J/n33kdJ0xRVZSnPy5DXa3VmZ0+SpmsIw4g1a8bYtWsX3rsBJ865ci0vYrb3xHEcEwQjpClIJ49vi0fbTUgBMWUjqoyNsW96qt0xvcd7TxCOlCW8lJIR0jQtm1Ecx337treunz51GoVOOzbtVlvOz7LibHX5QRDgwm+/Ya1FVdttvp4x89FMXzuOoqgEIfdMbNNuBjQajWsaSFT7m7MAcRKXALqHq9VqVx5Ieino9unrtc6s15faaZr+6chmVTXrzoWrdSHpTd1lmZYZETlljFEFd7OmYgVnjFEROWWAQx36/LJZaxX94zs+DwVz5+d/2rB+3e1RZHc453xHgKt1QfGqqlEU2qJwb3/z7Q+HAsDMVee/WL9u/NYgCLaLiFxPU7nKy6kYY0xRuO7lVMqpYa46f/KWDeP/A1kPbACiv/t6rvClwx84+/8fX+5u/AF7IXlMGhSJTQAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAJSUlEQVR42u1bXWxcxRX+zszcvbvr/fHGdn5MIQkOckTsOBEBlaRKqQQNgqYkFVv1gQQe2pA2RCKlPLTFlQpNK7VSgfahBQlVwEtb0kB5ooCSkjYR6ktix1nFQSSNaCMUQuzs3929986cPuxPF9u7thPb8Q9HupK1V+N7znfm/M8QRhOVHwMAa9d2bhEstzGbTQBWAIiU389GYgBZAP8mEkcN6Tf6+wf/Vn4nyu95pLC1JCqCr+vufBBMT4LoDkEEwwxmxlwgIkKFZzD/C8S/OnFy8MBIGUcCIACY7u7uhGDvRSnlg8wMYwwzwxBBzGLNj9oJFZ6FEERE0FofMGTtOnny5FAtCFQr/K233ro0IPgdKUWX5/s+EYnyu7lMhpmNpZTS2gy4hu5JpVIfV2SmioA9PctjpEP/FFKs8X3tEZGFeUTM7CklLaPNKZbOl/r6zqcBQCSTyZLD08GXpJLzUviyX7B8X3tSyTXQwZcAmGQySQQAPV2rt0spD/qlba8wj4mZfaWU0lp/o2/g9OsiiaQEcy8zM0CEeU9EzMxg7k0iKWld1+p7QPR2CQAsAABKG4GICMxfFYY5SUTgmtg476UHDJXyhKQAYSPAoIWj/bKsDBA2CjBWGsOYB/F+MiSMYYCxUhBRGAuUiCgssMCpYcwXYvbgY0xjH92I10ZrVaNqIpfLzZrKJhQKgeqkKcYYOI5Td30wGKy7VtX7YMAOYE3XGggS4FKUmPHCnsq8CCFx5swZOI4zStPGGEQiEfT0rIUxXE3lSusJhg0++OADuEV3TBDUWLW067pob2/Hiy++gGAwCK11XQSnk7TWCDU1YaC/Hzse2olScfrZbe84DnrW9eCVV16G6/5fSGaGlBKFQgHJB7+J8+fPw7btUT2Nhibgui6EENcFAGMMiAjG9/Hsr59FNptFLBaF1qYur2MB4Lpuw0aOGq+zUvs0Yrb2I0KISQFWbryMstuAbeOZnz6N9947glgsDq31hHgd+dtVR4GJaioUCkEF7PIPetLOU0qJSCRSQQ9gxn8++gjPPfsc3njjr4jFYjBGz3wYnKh3Hhw8g6NHjyKXzaKruwubNm2qvh9vvZQS2WwW77//PlzXw4UL/8WpgRSOHTuGixcvloU31ycPGE/z4aYI/nHkCPY+the5XA5SShSLRezd+xieePIHyGWzDeMzMyMQsHDhwgU8ums3AMD3fQghEAqFEI833vZTkhOPJ6TWeozHwBgDYzRefeVVuK6LJUuWoLm5GU1NTXj77XeQy2YhpZxQJ1kIgaamJkQiESQSCcTjcSilpl34hjuAiBCNRhEIBsG1UYCo3DexMPTpx+jv70exWMSlS5cQCARg2zYSicSkW+gVrz8rUmEhBAqFAt59511YAQvGGAghIISA7/ml7a4UHMfBqlWrsPXrW7G6sxM3Lb8JLS2tiEYjVe3TLG8yqbHsUimFy5cvY9/j3wcIEEKiWCwgn8+jZVEL1t+2Hl/evBkbN23E9u3bYIdCJS36/mdMZU4XQ0SEaCwKYwzS6TQ6Ojqwbfs2bNmyBatWdQDCgu86KBQKKBaLo+Lu1Wq+dj0RjcoxZgwAIQRyuRyUUtj93d145JGH0bp4Kbyig0wmU87RSwmPlPLaR1nlaGGMge/71ScUCsGyrGkDoaEPuPnmm/H0M0/jttvvgJPL4MrQp5BSTnGZTNBaI5PJwLZthMNhtLW1obWtFStXrMDAwCl8+OGHY+bx0wIAEcHzPLS0tOD3L/wONy5fjiuXL0EqBaWmdmRQ+dbixYvx/PPPoW1xGxYlFqE50YxwOIxwZBGeeHwPUqkUQqHQtPiVMSXyfR/RaBTxeBy5TAZSqWnx5kQE3/fR3NyM+7d+DabsPH3fh+d58N0sPM+b1kii6jFWsUXLsqbVo5cnt0hfuTLKiUoppz2Mqol45MlWdbVObaIgjHSkM3UWQU1V7V7K6wMIhsMwvo98Pj/rk6BrngUwc6lrEwoh1tyMTCaDP//xT9j/s/3VogY8h7vC42ndsiwEw2GcOnkSB/9yEIcP/x2Dg4PYsGEDwqEQ3Gl2YNcNAGaGbdtIp9P4+f5f4M0330Q6nUY0GkUkEkFnZycsO4ii684/ACq1wtDQEB7dtRvHjx9HIpFAIpGAEAKZTAY969aChJgTh6rE1Wz9YLgJhw8dxokTJ7Bs2bJqSpzP59He3o677voKik5u3GZIBaDafH+mQRNXE7eN9rFk6VIwM4aHh1EoFDA8PAxjDH704x+i/YZ2FIv1t3/FhAKBQLWtVsn3bdue0YnUpE1ACAEnn8edd34Rvb1P4a233oLrelixYgV27HgIG26/DdlMpm6BxMxQloVzZ89BKokbvnAjBk8PIhaPoa1tCc6ePYvW1lYEg8HZHQW01vj2ru9gx84d8DwPkUgExhhks+Nvfdu2sW/fPixdtgwv/eFV7Nz5MO67/z48s/+X+M3zv8Vje/ego6NjRszhmhKh9JUr1U5RJpOZ8EDVaIMt996LWDQKrT08sO0BrF+/Hk5uGPF4HLFoDFrrKS++Jg1AxVHV00RtDV87kRnPhzhOHnv2fA8Aw8ml0dv7FLTWcJw8en/yFIwx8DwPtm1PKjrVfns83icEgJSyastTHc8LhUL1G7lcDkQEpaxqH1FKCTGJRkuF15GjsfGaNfVng+Bqq8toM+MniNiU8o2JDEWYGYVC4TOzQTAgpECxWAQ3yMepp2s110t22traQARcr3xGCMLly0NwHGfckNrS0jJqu1d4/+STT+D7/pj/Y0wAKv/Y83xc72pGKTWuYy3x6tVtuVmWmtwBiYrN23YAs+F0yESSs0YO86rH43PlgsS18LrgT4kJZs4vVOGZOS9AOCcEAQvorDAAIwQBhHMCjGMAgWd982pKT6Bx+bjwMSGIXmNm0ALyB1QyfQii18QtA92H2JjjQggwQ89/u4cWQoCNOX7LQPchmUKKly5puyiE+JYxxtDIw3jzDwIjpZTMvOfQxSMpkUwmZd/A6de19g9allLM7M1jr+9ZllJa+wf7Bk6/nkwm5efX5irhr6/v/LBrxN1G84CllMXM/jwJjYaZfUspy2gecI24u6/v/HA1HFb+ACBSqdTHmtRmX+sDSiklSlUIl50jzy2Fl3gWQgillPK1PqBJba69Nfr55ek61+QW1PX5/wE3weqUPDOmywAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <script src="firebase-config.js"></script>
 <style>
 :root{
@@ -68,6 +71,9 @@ main{padding:16px 18px 40px}
 
 /* Grids */
 .gridwrap{overflow:auto;max-height:calc(100vh - 190px)}
+.emplink{cursor:pointer;color:inherit;text-decoration:none}
+.emplink:hover{color:var(--accent);text-decoration:underline}
+#userName.emplink{color:var(--accent);font-weight:600}
 table.grid{border-collapse:separate;border-spacing:0;font-size:12.5px}
 table.grid th,table.grid td{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:0;height:28px;text-align:center;background:#fff}
 table.grid thead th{position:sticky;z-index:3;background:#f8f9fb;font-weight:600;color:#3b4450}
@@ -190,7 +196,7 @@ dialog::backdrop{background:rgba(20,26,34,.35)}
 
 <header id="hdr" hidden>
   <div class="bar">
-    <div class="brand"><b>График на отпуските</b><span><span id="hdrCompany"></span> · <span id="userEmail"></span> · <button class="linkbtn" id="btnOut" title="Изход от профила" style="font-size:12px">Изход</button></span></div>
+    <div class="brand"><b>График на отпуските</b><span><span id="hdrCompany"></span> · <span id="userName"></span> · <button class="linkbtn" id="btnOut" title="Изход от профила" style="font-size:12px">Изход</button></span></div>
     <nav id="tabs">
       <button data-v="year">Година</button>
       <button data-v="month">Месец</button>
@@ -237,6 +243,15 @@ const uid = () => (crypto.randomUUID ? crypto.randomUUID().slice(0,8) : Math.ran
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = s => document.querySelector(s);
 const range = (a,b) => { const out=[]; for(let s=a; s<=b; s=add(s,1)) out.push(s); return out; };
+/* кратък текст за бележка: „15.05“, „20–28.08“, „29.06–03.07“, „29.12.26–02.01.27“ */
+function autoNote(a,b){
+  if(!a||!b||b<a) return "";
+  const [ya,ma,da]=a.split("-"), [yb,mb,db]=b.split("-");
+  if(a===b) return `${da}.${ma}`;
+  if(ya!==yb) return `${da}.${ma}.${ya.slice(2)}–${db}.${mb}.${yb.slice(2)}`;
+  if(ma===mb) return `${da}–${db}.${mb}`;
+  return `${da}.${ma}–${db}.${mb}`;
+}
 function rangeText(a,b){
   if(a===b) return bg(a);
   const [ya,ma,da]=a.split("-"), [yb,mb,db]=b.split("-");
@@ -499,7 +514,6 @@ function setStatusLine(){
 
 function startApp(){
   $("#hdr").hidden=false;
-  $("#userEmail").textContent=user?user.email:"";
   applyRoleClasses();
   const ys=leavesInYear(UI.year).length;
   if(!ys && DB.leaves.length){ // ако текущата година е празна – покажи последната с данни
@@ -513,11 +527,37 @@ $("#yPrev").onclick=()=>{ UI.year--; render(); };
 $("#yNext").onclick=()=>{ UI.year++; render(); };
 $("#btnAdd").onclick=()=>leaveDialog(null, role==="editor"?{emp:myEmp}:{});
 $("#btnPrint").onclick=()=>window.print();
+/* Колелцето на мишката превърта таблиците (Година / Месец) хоризонтално.
+   В края на таблицата превъртането продължава нормално надолу/нагоре. */
+document.addEventListener("wheel", ev=>{
+  const g=ev.target.closest && ev.target.closest(".gridwrap");
+  if(!g || ev.ctrlKey || ev.shiftKey) return;
+  if(Math.abs(ev.deltaX) >= Math.abs(ev.deltaY)) return;          // тъчпад – вече е хоризонтално
+  const max=g.scrollWidth-g.clientWidth; if(max<=1) return;        // таблицата се събира – нищо за превъртане
+  const dy=ev.deltaY*(ev.deltaMode===1?40:ev.deltaMode===2?g.clientWidth:1);
+  if((dy<0 && g.scrollLeft<=0) || (dy>0 && g.scrollLeft>=max-1)) return;
+  ev.preventDefault();
+  g.scrollLeft=Math.max(0,Math.min(max,g.scrollLeft+dy));
+},{passive:false});
+/* Клик върху име → списък с отпуските на този служител */
+function showLeavesOf(empId){ if(!empId||!emp(empId)) return; UI.filterEmp=empId; UI.q=""; setView("list"); }
+document.addEventListener("click", ev=>{
+  const a=ev.target.closest && ev.target.closest("[data-showemp]"); if(!a) return;
+  ev.preventDefault(); ev.stopPropagation(); showLeavesOf(a.dataset.showemp);
+});
 $("#btnOut").onclick=()=>{ if(confirm("Изход от профила?")) backend.signOut(); };
 $("#dlg").addEventListener("close",()=>{ if(needRender){ needRender=false; render(); } });
 
+function updateUserBox(){
+  const b=$("#userName"), me=myEmp?emp(myEmp):null;
+  b.textContent = me ? me.name : (user?user.email:"");
+  b.title = me ? `${user.email} – покажи моите отпуски` : (user?user.email:"");
+  b.className = me ? "emplink" : "";
+  if(me) b.dataset.showemp=me.id; else delete b.dataset.showemp;
+}
 function render(){
   if(!DB) return;
+  updateUserBox();
   applyRoleClasses();
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===UI.view));
   $("#yLbl").textContent=UI.year;
@@ -576,7 +616,7 @@ function renderYear(m){
   emps.forEach((e,idx)=>{
     const s=offDays.get(e.id)||new Set(), col=posColor(e.position);
     const total=s.size, allow=e.allowance??DB.settings.defaultAllowance, rest=allow-total;
-    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name">${esc(e.name)}</td>
+    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name"><span class="emplink" data-showemp="${e.id}" title="Покажи отпуските на ${esc(e.name)}">${esc(e.name)}</span></td>
       <td class="sk c-pos"><span style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td><td class="sk c-sum">${total||""}</td>`;
     weeks.forEach((w,i)=>{
       const days=w.days.filter(d=>s.has(d));
@@ -626,7 +666,7 @@ function renderMonth(m){
       return `<td class="${cls.join(" ")}" data-e="${e.id}" data-d="${d}"></td>`;
     }).join("");
     const rest=(e.allowance??DB.settings.defaultAllowance)-usedDays(e.id,y);
-    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name">${esc(e.name)}</td>
+    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name"><span class="emplink" data-showemp="${e.id}" title="Покажи отпуските на ${esc(e.name)}">${esc(e.name)}</span></td>
       <td class="sk c-pos"><span style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td><td class="sk c-sum">${monthDays||""}</td>${cells}<td class="c-extra ${rest<0?"neg":""}">${rest}</td></tr>`;
   });
   h+=`</tbody><tfoot><tr><td class="sk c-no"></td><td class="sk c-name">Отсъстващи (бр. хора)</td><td class="sk c-pos"></td><td class="sk c-sum"></td>
@@ -675,7 +715,7 @@ function renderList(m){
   <div class="card"><table class="list"><thead><tr><th>Период</th><th>Служител</th><th>Длъжност</th><th class="num">Раб. дни</th><th>Бележка</th><th class="no-print eo"></th></tr></thead><tbody>`;
   for(const l of rows){
     const e=emp(l.emp)||{name:"(изтрит служител)",position:""}, col=posColor(e.position);
-    h+=`<tr><td>${rangeText(l.start,l.end)}</td><td>${esc(e.name)}</td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
+    h+=`<tr><td>${rangeText(l.start,l.end)}</td><td><span class="emplink" data-showemp="${l.emp}">${esc(e.name)}</span></td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
       <td class="num">${workDays(l.start,l.end,y)}</td><td class="muted">${esc(l.note)}</td>
       <td class="act no-print eo">${canEditEmp(l.emp)?`<button class="btn small" data-ed="${l.id}">Редакция</button> <button class="btn small danger" data-del="${l.id}">Изтрий</button>`:""}</td></tr>`;
   }
@@ -713,7 +753,7 @@ function leaveDialog(leave, preset={}){
       <div class="dlg-b">
         <label>Служител<select name="emp" required ${role==="editor"?"disabled":""}><option value="">— изберете —</option>${emps.map(e=>`<option value="${e.id}" ${e.id===L.emp?"selected":""}>${esc(e.name)} (${esc(e.position)})</option>`).join("")}</select></label>
         <div class="two"><label>Начало<input type="date" name="start" value="${L.start}" required></label><label>Край<input type="date" name="end" value="${L.end}" required></label></div>
-        <label>Бележка<input type="text" name="note" value="${esc(L.note)}" placeholder="по желание (напр. № на заповед)"></label>
+        <label>Бележка<input type="text" name="note" value="${esc(L.note || (isNew?autoNote(L.start,L.end):""))}" placeholder="попълва се автоматично с датите"></label>
         <div id="dlgInfo"></div>
       </div>
       <div class="dlg-f">${isNew?"":`<button type="button" class="btn danger" id="dDel" style="margin-right:auto">Изтрий</button>`}
@@ -748,7 +788,17 @@ function leaveDialog(leave, preset={}){
       }
       box.innerHTML=html; $("#dOk").disabled=bad;
     };
-    f.oninput=check; check();
+    // бележката следва датите, докато не бъде написан друг текст
+    let lastAuto = isNew ? autoNote(L.start,L.end) : autoNote(leave.start,leave.end);
+    f.oninput=ev=>{
+      check();
+      if(ev && (ev.target.name==="start" || ev.target.name==="end")){
+        const a=autoNote(f.start.value,f.end.value), cur=f.note.value.trim();
+        if(cur==="" || cur===lastAuto) f.note.value=a;
+        lastAuto=a;
+      }
+    };
+    check();
     // изтриване на припокриващ се отпуск директно от диалога
     $("#dlgInfo").onclick=async ev=>{
       const b=ev.target.closest("[data-ovdel]"); if(!b) return;
@@ -784,7 +834,7 @@ function renderEmps(m){
   <div class="card"><table class="list"><thead><tr><th>№</th><th>Име</th><th>Длъжност</th><th class="num">Полагаеми</th><th class="num">Използвани ${y}</th><th class="num">Остатък</th><th>Статус</th><th class="ao"></th></tr></thead><tbody>`;
   list.forEach((e,i)=>{
     const col=posColor(e.position), allow=e.allowance??DB.settings.defaultAllowance, used=usedDays(e.id,y), rest=allow-used;
-    h+=`<tr style="${e.active===false?"opacity:.55":""}"><td>${i+1}</td><td><b>${esc(e.name)}</b></td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
+    h+=`<tr style="${e.active===false?"opacity:.55":""}"><td>${i+1}</td><td><b class="emplink" data-showemp="${e.id}" title="Покажи отпуските">${esc(e.name)}</b></td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
       <td class="num">${allow}</td><td class="num">${used}</td><td class="num ${rest<0?"neg":""}">${rest}</td><td>${e.active===false?"Неактивен":"Активен"}</td>
       <td class="act ao"><button class="btn small" data-up="${e.id}" ${i===0?"disabled":""} title="Нагоре">↑</button> <button class="btn small" data-dn="${e.id}" ${i===list.length-1?"disabled":""} title="Надолу">↓</button>
       <button class="btn small" data-ed="${e.id}">Редакция</button></td></tr>`;
