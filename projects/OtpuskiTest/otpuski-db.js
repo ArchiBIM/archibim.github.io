@@ -2,8 +2,8 @@
 window.OTPUSKI_DB = {
  "app": "otpuski",
  "schema": 1,
- "rev": 2,
- "updatedAt": "2026-12-08T14:00:17.509Z",
+ "rev": 3,
+ "updatedAt": "2026-12-08T18:18:51.979Z",
  "settings": {
   "company": "\"А1 Студио Архитектура\" ООД",
   "manager": "Захари Димитров",
@@ -361,6 +361,14 @@ window.OTPUSKI_DB = {
    "end": "2026-12-23",
    "note": "",
    "created": "2026-12-08T14:00:08.999Z"
+  },
+  {
+   "id": "410eb0a6vwyd",
+   "emp": "e4",
+   "start": "2026-12-29",
+   "end": "2026-12-30",
+   "note": "",
+   "created": "2026-12-08T18:18:28.885Z"
   }
  ],
  "id": "1921e19b12f2"

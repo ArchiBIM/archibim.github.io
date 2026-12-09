@@ -189,7 +189,8 @@ var data = {
 			name: "TEST",
 			dirs: [
 				"AR_Location",
-				"OtpuskiTest"
+				"OtpuskiTest",
+				"otpuski-firebase/public"
 			]
 		}
     ]

@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>График на отпуските</title>
+<script src="firebase-config.js"></script>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#fff; --ink:#1d232b; --muted:#6b7480; --line:#e2e5ea; --line2:#eef0f3;
+  --accent:#1f5f8b; --accent-ink:#fff; --danger:#b3261e; --ok:#2e7d32; --warn:#a15c00;
+  --weekend:#eceef1; --holiday:#fbe3e1; --today:#1f5f8b;
+  --radius:8px; --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);font-size:14px;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;line-height:1.3;white-space:nowrap}
+.btn:hover{border-color:#c5cbd3;background:#fafbfc}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--danger)}
+.btn.small{padding:3px 8px;font-size:12.5px}
+.btn.icon{padding:4px 9px}
+.btn:disabled{opacity:.45;cursor:default}
+body.ro .eo{display:none !important}
+body.na .ao{display:none !important}
+tr.mine td.c-name{font-weight:700;color:var(--accent)}
+@media (max-width:1520px){ .status span{display:none} .status{cursor:help} }
+.role{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#eef1f5}
+.role.admin{background:#1f5f8b;color:#fff}.role.editor{background:#dcefdc;color:#1e5a20}
+.user{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding-left:10px;border-left:1px solid var(--line)}
+.user span{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.login{max-width:380px;margin:70px auto;padding:26px 28px}
+.login h1{font-size:20px;margin:0 0 4px}
+.login form{display:grid;gap:12px;margin-top:18px}
+.login label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.login label input{color:var(--ink);padding:8px 10px}
+.linkbtn{border:0;background:none;color:var(--accent);padding:0;font-size:13px;text-decoration:underline;cursor:pointer}
+input[type=text],input[type=number],input[type=date],select,textarea{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #9cc3e0;outline-offset:-1px;border-color:#9cc3e0}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 18px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.15;margin-right:6px}
+.brand b{font-size:16px}
+.brand span{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:8px}
+nav button{border:0;background:transparent;padding:6px 10px;border-radius:6px;color:var(--muted)}
+nav button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+.yearsw{display:flex;align-items:center;gap:4px}
+.yearsw b{min-width:58px;text-align:center;font-size:16px}
+.spacer{flex:1}
+.status{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);max-width:190px;min-width:0}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#bbb;flex:none}
+.status.ok .dot{background:var(--ok)} .status.idle .dot{background:#9aa3ad} .status.busy .dot{background:#e0a100} .status.bad .dot{background:var(--danger)}
+.status span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+main{padding:16px 18px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.toolbar h2{font-size:17px;margin:0 8px 0 0}
+.muted{color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted)}
+
+/* Grids */
+.gridwrap{overflow:auto;max-height:calc(100vh - 190px)}
+table.grid{border-collapse:separate;border-spacing:0;font-size:12.5px}
+table.grid th,table.grid td{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:0;height:28px;text-align:center;background:#fff}
+table.grid thead th{position:sticky;z-index:3;background:#f8f9fb;font-weight:600;color:#3b4450}
+table.grid thead tr:nth-child(1) th{top:0;height:26px}
+table.grid thead tr:nth-child(2) th{top:26px;height:34px}
+table.grid .sk{position:sticky;z-index:2;text-align:left;padding:0 8px;white-space:nowrap}
+table.grid thead .sk{z-index:5}
+table.grid .c-no{left:0;width:34px;min-width:34px;text-align:center;color:var(--muted)}
+table.grid .c-name{left:34px;width:190px;min-width:190px;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+table.grid .c-pos{left:224px;width:78px;min-width:78px;max-width:78px}
+table.grid .c-sum{left:302px;width:52px;min-width:52px;text-align:center;font-weight:600;border-right:2px solid var(--line)}
+table.grid td.c-pos span{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;font-weight:600}
+table.grid .wk{min-width:27px;width:27px;font-size:11.5px}
+table.grid thead .wk{font-weight:500;line-height:1.1}
+table.grid thead .wk small{display:block;font-size:9.5px;color:var(--muted)}
+table.grid thead .wk.hol small{color:#c0392b;font-weight:700}
+table.grid thead .mo{border-left:1px solid #d5dae1}
+table.grid td.wk.first-in-month,table.grid th.wk.first-in-month{border-left:1px solid #d5dae1}
+table.grid td.wk{cursor:pointer}
+table.grid td.wk:hover{outline:2px solid #9cc3e0;outline-offset:-2px}
+table.grid td.has{font-weight:700;color:#1d232b}
+table.grid tr.grp td{background:#fbfbfc}
+table.grid tfoot td{background:#f8f9fb;color:var(--muted);font-weight:600;position:sticky;bottom:0;z-index:2}
+table.grid tfoot td.sk{z-index:4}
+table.grid tr.inactive td.c-name{color:var(--muted);font-style:italic}
+
+/* Month grid */
+table.grid .d{min-width:30px;width:30px;user-select:none}
+table.grid thead .d{line-height:1.1}
+table.grid thead .d small{display:block;font-size:10px;font-weight:500;color:var(--muted)}
+table.grid .we{background:var(--weekend)}
+table.grid thead .we{background:#e6e9ed}
+table.grid .hd{background:var(--holiday)}
+table.grid thead .hd{background:#f6d2ce}
+table.grid thead .td{box-shadow:inset 0 -3px 0 var(--today)}
+table.grid td.d{cursor:cell}
+table.grid td.lv{cursor:pointer}
+table.grid td.sel{background:#cfe3f3 !important;outline:1px solid #7fb0d6;outline-offset:-1px}
+table.grid td.lv.we,table.grid td.lv.hd{opacity:.45}
+table.grid td.ov{box-shadow:inset 0 0 0 2px var(--danger)}
+
+/* List table */
+table.list{width:100%;border-collapse:collapse;font-size:13.5px}
+table.list th{text-align:left;font-weight:600;color:#3b4450;background:#f8f9fb;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0}
+table.list td{padding:7px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+table.list tr:hover td{background:#fafbfc}
+table.list .num{text-align:right;font-variant-numeric:tabular-nums}
+table.list .act{text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.neg{color:var(--danger);font-weight:700}
+
+/* Settings */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;align-items:start}
+.sec{padding:16px}
+.sec h3{margin:0 0 12px;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.row label{min-width:120px;color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--holiday);border-radius:14px;padding:3px 4px 3px 10px;font-size:12.5px}
+.chip button{border:0;background:transparent;color:#8a2a22;padding:0 5px;font-size:14px;line-height:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+
+/* Dialog */
+dialog{border:0;border-radius:10px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25);width:min(480px,94vw)}
+dialog::backdrop{background:rgba(20,26,34,.35)}
+.dlg-h{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.dlg-b{padding:16px 18px;display:grid;gap:12px}
+.dlg-b label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.dlg-b label > *{color:var(--ink)}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc{background:#f4f8fb;border-radius:6px;padding:8px 10px;font-size:13px}
+.msg{border-radius:6px;padding:8px 10px;font-size:13px}
+.msg.err{background:#fdecea;color:#8a1c14}
+.msg.warn{background:#fff4e0;color:#7a4500}
+.msg.info{background:#eef4fa;color:#2a4a66}
+.msg ul{margin:4px 0 0;padding-left:18px}
+.msg .ovl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(138,28,20,.15)}
+.msg .ovl .btn{background:#fff;border-color:#e6b4ae}
+
+/* Connect screen */
+.connect{max-width:640px;margin:50px auto;padding:28px 30px}
+.connect h1{font-size:21px;margin:0 0 6px}
+.connect ol{padding-left:20px;line-height:1.6}
+.connect .btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.connect code{background:var(--bg);padding:1px 5px;border-radius:4px}
+
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:#1d232b;color:#fff;padding:9px 16px;border-radius:7px;font-size:13.5px;opacity:0;transition:.2s;pointer-events:none;z-index:100;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:var(--danger)}
+
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-3px;margin-right:4px;border:1px solid rgba(0,0,0,.08)}
+
+.print-only{display:none}
+@media print{
+  @page{size:A4 landscape;margin:7mm}
+  body{background:#fff;font-size:10px}
+  header,.toolbar,.no-print,#toast{display:none !important}
+  main{padding:0}
+  .card{border:0}
+  .print-only{display:block}
+  .gridwrap{overflow:visible;max-height:none}
+  table.grid{font-size:8px;width:100%}
+  table.grid th,table.grid td{height:15px;border:0.5px solid #bbb !important;position:static !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.grid thead tr:nth-child(2) th{height:20px}
+  table.grid .wk{min-width:0;width:auto;font-size:7.5px}
+  table.grid .d{min-width:0;width:auto}
+  table.grid .c-name{min-width:0;max-width:none;width:auto;padding:0 3px}
+  table.grid .c-pos,table.grid .c-no{min-width:0}
+  table.grid .c-extra{display:none}
+  .ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+  .ph h1{font-size:13px;margin:0;text-align:center;flex:1;line-height:1.3}
+  .pf{display:flex;justify-content:space-between;margin-top:14px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr" hidden>
+  <div class="bar">
+    <div class="brand"><b>График на отпуските</b><span><span id="hdrCompany"></span> · <span id="userEmail"></span> · <button class="linkbtn" id="btnOut" title="Изход от профила" style="font-size:12px">Изход</button></span></div>
+    <nav id="tabs">
+      <button data-v="year">Година</button>
+      <button data-v="month">Месец</button>
+      <button data-v="list">Отпуски</button>
+      <button data-v="emps">Служители</button>
+      <button data-v="settings">Настройки</button>
+      <button data-v="users" class="ao">Потребители</button>
+    </nav>
+    <div class="yearsw">
+      <button class="btn icon" id="yPrev" title="Предишна година">‹</button>
+      <b id="yLbl"></b>
+      <button class="btn icon" id="yNext" title="Следваща година">›</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="status" id="status"><i class="dot"></i><span id="statusTxt"></span></div>
+    <button class="btn" id="btnPrint" title="Печат на текущия изглед">Печат</button>
+    <button class="btn primary eo" id="btnAdd">+ Нов отпуск</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   Константи и помощни функции за дати
+   ========================================================= */
+const FB_VERSION = "13.4.0";   // версия на Firebase SDK (зарежда се от gstatic.com)
+const MONTHS = ["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+const WD = ["Нд","Пн","Вт","Ср","Чт","Пт","Сб"];
+const DAY = 86400000;
+
+const P = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)); };
+const F = d => d.toISOString().slice(0,10);
+const add = (s,n) => F(new Date(P(s).getTime()+n*DAY));
+const dow = s => P(s).getUTCDay();
+const bg = s => { if(!s) return ""; const [y,m,d]=s.split("-"); return `${d}.${m}.${y}`; };
+const bgShort = s => { const [,m,d]=s.split("-"); return `${d}.${m}`; };
+const todayISO = () => { const t=new Date(); return F(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))); };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID().slice(0,8) : Math.random().toString(36).slice(2,10)) + Date.now().toString(36).slice(-4);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const range = (a,b) => { const out=[]; for(let s=a; s<=b; s=add(s,1)) out.push(s); return out; };
+function rangeText(a,b){
+  if(a===b) return bg(a);
+  const [ya,ma,da]=a.split("-"), [yb,mb,db]=b.split("-");
+  if(ya===yb && ma===mb) return `${da}–${db}.${mb}.${yb}`;
+  if(ya===yb) return `${da}.${ma}–${db}.${mb}.${yb}`;
+  return `${bg(a)}–${bg(b)}`;
+}
+function dni(n){ return n===1 ? "1 ден" : `${n} дни`; }
+
+/* Официални празници в България (КТ чл.154): фиксирани + Великден (православен),
+   а фиксираните, паднали се в събота/неделя, се пренасят на първия следващ работен ден. */
+function orthodoxEaster(y){
+  const a=y%4, b=y%7, c=y%19, d=(19*c+15)%30, e=(2*a+4*b-d+34)%7;
+  const m=Math.floor((d+e+114)/31), day=((d+e+114)%31)+1;
+  return F(new Date(Date.UTC(y,m-1,day)+13*DAY)); // юлиански → григориански (1900–2099)
+}
+function bgHolidays(y){
+  const fixed=["01-01","03-03","05-01","05-06","05-24","09-06","09-22","12-24","12-25","12-26"].map(x=>`${y}-${x}`);
+  const e=orthodoxEaster(y);
+  const easter=[add(e,-2),add(e,-1),e,add(e,1)];
+  const set=new Set([...fixed,...easter]);
+  const out=new Set(fixed.filter(d=>dow(d)%6!==0));
+  easter.forEach(d=>{ if(dow(d)%6!==0) out.add(d); });
+  for(const d of fixed.filter(d=>dow(d)%6===0)){
+    let n=add(d,1);
+    while(dow(n)%6===0 || set.has(n)) n=add(n,1);
+    set.add(n); out.add(n);
+  }
+  return [...out].sort();
+}
+
+/* =========================================================
+   Състояние
+   ========================================================= */
+let DB = null;                 // текущите данни (с приложени незаписани промени)
+let writing = Promise.resolve();
+const UI = { view:"year", year:new Date().getFullYear(), month:new Date().getMonth(), filterEmp:"", q:"" };
+
+function emptyDB(){
+  return { app:"otpuski", schema:1, rev:0, updatedAt:null,
+    settings:{ company:"", manager:"", managerTitle:"Управител", defaultAllowance:20 },
+    positions:[{name:"2D",color:"#FFC000"},{name:"ArchiCAD",color:"#34C924"},{name:"MAX",color:"#7FB3E8"},{name:"PS",color:"#FFA500"}],
+    employees:[], holidays:{}, leaves:[] };
+}
+function newDB(){ const d=emptyDB(); d.id=uid(); d.rev=1; d.updatedAt=new Date().toISOString(); return d; }
+function normalize(d){
+  const e=emptyDB();
+  d.settings={...e.settings,...(d.settings||{})};
+  d.positions=d.positions||e.positions; d.employees=d.employees||[]; d.leaves=d.leaves||[]; d.holidays=d.holidays||{};
+  d.rev=d.rev||0;
+  return d;
+}
+
+/* ---------- изчисления ---------- */
+let _hc = { db:null, rev:-1, map:new Map() };
+function holidaySet(y){
+  if(_hc.db!==DB || _hc.rev!==DB.rev){ _hc={db:DB,rev:DB.rev,map:new Map()}; }
+  if(!_hc.map.has(y)) _hc.map.set(y, new Set(DB.holidays[y] ?? bgHolidays(+y)));
+  return _hc.map.get(y);
+}
+const isHoliday = s => holidaySet(s.slice(0,4)).has(s);
+const isWeekend = s => dow(s)%6===0;
+const isWork = s => !isWeekend(s) && !isHoliday(s);
+function workDays(a,b,year){ let n=0; for(let s=a; s<=b; s=add(s,1)) if(isWork(s) && (!year || s.startsWith(year+"-"))) n++; return n; }
+const emp = id => DB.employees.find(e=>e.id===id);
+const posColor = name => (DB.positions.find(p=>p.name===name)||{}).color || "#ccc";
+function leavesInYear(y){ const a=`${y}-01-01`, b=`${y}-12-31`; return DB.leaves.filter(l=>l.start<=b && l.end>=a); }
+function usedDays(empId,y){ return leavesInYear(y).filter(l=>l.emp===empId).reduce((s,l)=>s+workDays(l.start,l.end,y),0); }
+function sortedEmployees(){
+  const order=DB.positions.map(p=>p.name);
+  return [...DB.employees].sort((a,b)=>(a.order??0)-(b.order??0) || order.indexOf(a.position)-order.indexOf(b.position) || a.name.localeCompare(b.name,"bg"));
+}
+function employeesForYear(y){
+  const used=new Set(leavesInYear(y).map(l=>l.emp));
+  return sortedEmployees().filter(e=>e.active!==false || used.has(e.id));
+}
+function textColor(hex){
+  const h=hex.replace("#",""); const r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+  return (r*299+g*587+b*114)/1000 > 140 ? "#1d232b" : "#fff";
+}
+function soften(hex,a=.35){ // светъл вариант на цвета за фон
+  const h=hex.replace("#",""); const r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+  const m=c=>Math.round(c*a+255*(1-a)); return `rgb(${m(r)},${m(g)},${m(b)})`;
+}
+
+/* =========================================================
+   Съхранение: Google Firebase (Cloud Firestore + Authentication)
+   • otpuski/main              – служители, длъжности, празници, настройки (променя само администратор)
+   • otpuski_leaves/<id>       – по един документ за всеки отпуск {emp,start,end,note,by,at,…}
+   • otpuski_users/<имейл>     – роля: admin | editor | viewer, и свързан служител (emp)
+   • otpuski_backups/<id>      – архивни копия (при първата промяна за деня, при импорт и възстановяване)
+   Правата се проверяват от Google (firestore.rules), не само от приложението.
+   ========================================================= */
+const clone = o => JSON.parse(JSON.stringify(o));
+let backend = null;     // връзка с Firebase (или тестов заместител)
+let user = null;        // {email}
+let role = null;        // "admin" | "editor" | "viewer"
+let myEmp = null;       // id на служителя, свързан с профила
+let mainData = null, leavesArr = null, usersList = null;
+let started = false, needRender = false, unsubs = [], leavesFirst = true, backupDay = null;
+const ROLE_LABEL = {admin:"Администратор", editor:"Редактор", viewer:"Само преглед"};
+const isAdmin = () => role==="admin";
+const canWriteLeaves = () => role==="admin" || (role==="editor" && !!myEmp);
+const canEditEmp = id => role==="admin" || (role==="editor" && !!myEmp && myEmp===id);
+
+async function firebaseBackend(cfg){
+  const cdn = window.OTPUSKI_FB_CDN || `https://www.gstatic.com/firebasejs/${FB_VERSION}/`;
+  const [AP,A,F] = await Promise.all([import(cdn+"firebase-app.js"), import(cdn+"firebase-auth.js"), import(cdn+"firebase-firestore.js")]);
+  const app = AP.initializeApp(cfg), auth = A.getAuth(app), fs = F.getFirestore(app);
+  const mainRef = F.doc(fs,"otpuski","main");
+  const uref = e => F.doc(fs,"otpuski_users",e), lref = id => F.doc(fs,"otpuski_leaves",id), bref = id => F.doc(fs,"otpuski_backups",id);
+  let secAuth = null;
+  return {
+    onUser: cb => A.onAuthStateChanged(auth, u => cb(u ? {email:(u.email||"").toLowerCase()} : null)),
+    signIn: (e,p) => A.signInWithEmailAndPassword(auth,e,p),
+    signOut: () => A.signOut(auth),
+    resetPassword: e => A.sendPasswordResetEmail(auth,e),
+    // създава профил за вход, без да излиза текущият администратор (отделна инстанция)
+    createAccount: async (e,pw) => {
+      if(!secAuth){ const sec = AP.getApps().find(a=>a.name==="otpuski-admin") || AP.initializeApp(cfg,"otpuski-admin"); secAuth = A.initializeAuth(sec,{persistence:A.inMemoryPersistence}); }
+      try{ await A.createUserWithEmailAndPassword(secAuth,e,pw); return "created"; }
+      catch(x){ if(x.code==="auth/email-already-in-use") return "exists"; throw x; }
+      finally{ try{ await A.signOut(secAuth); }catch{} }
+    },
+    watchMe: (e,cb,err) => F.onSnapshot(uref(e), s => cb(s.exists()?s.data():null), err),
+    watchUsers: (cb,err) => F.onSnapshot(F.collection(fs,"otpuski_users"), q => cb(q.docs.map(d=>({...d.data(), email:d.id}))), err),
+    setUser: (e,d) => F.setDoc(uref(e), clone(d)),
+    deleteUser: e => F.deleteDoc(uref(e)),
+    watchMain: (cb,err) => F.onSnapshot(mainRef, s => cb(s.exists()?s.data():null), err),
+    watchLeaves: (cb,err) => F.onSnapshot(F.collection(fs,"otpuski_leaves"),
+      q => cb(q.docs.map(d=>({...d.data(), id:d.id})), q.docChanges().map(c=>({type:c.type, data:c.doc.data()})), q.metadata.hasPendingWrites), err),
+    transactMain: fn => F.runTransaction(fs, async tx => { const s=await tx.get(mainRef); const next=clone(fn(s.exists()?clone(s.data()):null)); tx.set(mainRef,next); return next; }),
+    saveLeave: rec => { const {id,...d}=rec; return F.setDoc(lref(id), clone(d)); },
+    deleteLeave: id => F.deleteDoc(lref(id)),
+    // създава архив само ако още няма такъв (съществуващ архив не може да се презапише – правилата отказват)
+    createBackup: (id,data) => F.setDoc(bref(id), clone({savedAt:new Date().toISOString(), by:auth.currentUser?.email||"", data})),
+    listBackups: async () => (await F.getDocs(F.collection(fs,"otpuski_backups"))).docs.map(d=>({id:d.id, savedAt:d.data().savedAt, by:d.data().by})).sort((a,b)=>b.id.localeCompare(a.id)),
+    getBackup: async id => { const s=await F.getDoc(bref(id)); return s.exists()?s.data().data:null; },
+  };
+}
+
+function parseDB(text){  // за импорт: приема otpuski-db.json или otpuski-db.js
+  const a=text.indexOf("{"), b=text.lastIndexOf("}");
+  if(a<0 || b<a) throw new Error("Файлът е празен или повреден.");
+  let d; try{ d=JSON.parse(text.slice(a,b+1)); }catch{ throw new Error("Файлът е повреден (невалидни данни)."); }
+  if(d.app && d.app!=="otpuski") throw new Error("Този файл не е база на графика за отпуски.");
+  if(Array.isArray(d.data?.leaves) && d.data?.employees) d=d.data;  // изтеглено архивно копие
+  return normalize(d);
+}
+function errText(e){
+  const c=(e && e.code)||"";
+  const map={
+    "permission-denied":"Нямате права за тази операция.",
+    "unavailable":"Няма връзка със сървъра. Проверете интернет връзката.",
+    "auth/invalid-credential":"Грешен имейл или парола.", "auth/wrong-password":"Грешен имейл или парола.",
+    "auth/user-not-found":"Грешен имейл или парола.", "auth/invalid-email":"Невалиден имейл адрес.",
+    "auth/missing-password":"Въведете парола.", "auth/user-disabled":"Профилът е деактивиран.",
+    "auth/weak-password":"Паролата е твърде слаба (поне 6 знака).",
+    "auth/too-many-requests":"Твърде много опити. Опитайте по-късно.",
+    "auth/network-request-failed":"Няма връзка със сървъра. Проверете интернет връзката.",
+    "auth/operation-not-allowed":"Входът с имейл и парола не е включен във Firebase (Authentication → Sign-in method).",
+    "auth/admin-restricted-operation":"Създаването на профили е изключено във Firebase (Authentication → Settings → User actions).",
+    "auth/invalid-api-key":"Грешни настройки във firebase-config.js (apiKey).",
+    "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"Грешни настройки във firebase-config.js (apiKey).",
+  };
+  return map[c] || (e && e.message) || String(e);
+}
+const nowISO = () => new Date().toISOString();
+const fullCopy = () => ({...clone(mainData||{}), leaves: clone(leavesArr||[])});
+
+/* архив при първата промяна за деня */
+async function dailyBackup(){
+  const day=todayISO(); if(backupDay===day || !mainData) return;
+  try{ await backend.createBackup(day, fullCopy()); }catch(e){ /* вече има архив за днес */ }
+  backupDay=day;
+}
+function queued(task){ const job=writing.then(task); writing=job.catch(()=>{}); return job; }
+
+/* Промени в служители / настройки / празници – само администратор */
+function commit(mutate, okMsg){
+  if(!isAdmin()){ toast("Само администраторът може да прави тази промяна",true); return Promise.resolve(false); }
+  return queued(async ()=>{
+    setStatus("busy","Записване…");
+    try{
+      await dailyBackup();
+      const d = await backend.transactMain(cur=>{
+        if(!cur) throw new Error("Базата още не е създадена.");
+        const x=normalize(cur); mutate(x); delete x.leaves; stamp(x, cur.rev); return x;
+      });
+      mainData=d; refresh(); toast(okMsg||"Записано"); return true;
+    }catch(e){ console.error(e); toast("Грешка при запис: "+errText(e),true); setStatusLine(); return false; }
+  });
+}
+function stamp(x, prevRev){ x.app="otpuski"; x.rev=(prevRev||0)+1; x.updatedAt=nowISO(); x.updatedBy=user.email; if(!x.id) x.id=uid(); }
+
+/* Отпуски – администратор: всички; редактор: само своите */
+function saveLeaveRec(v, old){
+  if(!canEditEmp(v.emp) || (old && !canEditEmp(old.emp))){ toast("Можете да променяте само собствените си отпуски",true); return Promise.resolve(false); }
+  const t=nowISO();
+  const rec={id: old?old.id:uid(), emp:v.emp, start:v.start, end:v.end, note:v.note||"", by:user.email, at:t,
+             createdBy: old?(old.createdBy||old.by||user.email):user.email, createdAt: old?(old.createdAt||old.created||t):t};
+  return queued(async ()=>{
+    setStatus("busy","Записване…");
+    try{ await dailyBackup(); await backend.saveLeave(rec); toast(old?"Промените са записани":"Отпускът е добавен"); return true; }
+    catch(e){ console.error(e); toast("Грешка при запис: "+errText(e),true); setStatusLine(); return false; }
+  });
+}
+function removeLeave(l, okMsg){
+  if(!canEditEmp(l.emp)){ toast("Можете да триете само собствените си отпуски",true); return Promise.resolve(false); }
+  return queued(async ()=>{
+    setStatus("busy","Записване…");
+    try{ await dailyBackup(); await backend.deleteLeave(l.id); toast(okMsg||"Отпускът е изтрит"); return true; }
+    catch(e){ console.error(e); toast("Грешка: "+errText(e),true); setStatusLine(); return false; }
+  });
+}
+
+/* Заменя всички данни (импорт / възстановяване) – само администратор */
+async function replaceAll(data, label){
+  if(!isAdmin()) return false;
+  return queued(async ()=>{
+    setStatus("busy","Записване… (може да отнеме няколко секунди)");
+    try{
+      if(mainData) await backend.createBackup(`${todayISO()}_${label}_${new Date().toTimeString().slice(0,8).replace(/:/g,"")}`, fullCopy());
+      const src=normalize(clone(data)), t=nowISO();
+      const leaves=(src.leaves||[]).filter(l=>l && l.emp && /^\d{4}-\d{2}-\d{2}$/.test(l.start||"") && /^\d{4}-\d{2}-\d{2}$/.test(l.end||"") && l.start<=l.end)
+        .map(l=>({id:String(l.id||uid()).replace(/\//g,"-"), emp:l.emp, start:l.start, end:l.end, note:l.note||"", by:user.email, at:t,
+                  createdBy:l.createdBy||l.by||user.email, createdAt:l.createdAt||l.created||t}));
+      delete src.leaves;
+      const d=await backend.transactMain(cur=>{ stamp(src, cur?cur.rev:0); if(cur&&cur.id) src.id=cur.id; return src; });
+      mainData=d;
+      const keep=new Set(leaves.map(l=>l.id)), old=(leavesArr||[]).map(l=>l.id).filter(id=>!keep.has(id));
+      const ops=[...old.map(id=>()=>backend.deleteLeave(id)), ...leaves.map(l=>()=>backend.saveLeave(l))];
+      for(let i=0;i<ops.length;i+=20) await Promise.all(ops.slice(i,i+20).map(f=>f()));
+      backupDay=todayISO();
+      return true;
+    }catch(e){ console.error(e); toast("Грешка: "+errText(e),true); setStatusLine(); return false; }
+  });
+}
+
+/* =========================================================
+   UI: общи
+   ========================================================= */
+let toastT;
+function toast(msg,err){ const t=$("#toast"); t.textContent=msg; t.className="show"+(err?" err":""); clearTimeout(toastT); toastT=setTimeout(()=>t.className="",err?6000:3000); }
+function setStatus(cls,txt){ const s=$("#status"); s.className="status "+cls; $("#statusTxt").textContent=txt; s.title=txt; }
+function applyRoleClasses(){ document.body.classList.toggle("ro", !canWriteLeaves()); document.body.classList.toggle("na", !isAdmin()); }
+function lastChange(){
+  let at=DB.updatedAt||"", by=DB.updatedBy||"";
+  for(const l of DB.leaves) if((l.at||"")>at){ at=l.at; by=l.by||""; }
+  return {at,by};
+}
+function setStatusLine(){
+  if(!DB) return;
+  const {at,by}=lastChange();
+  const t=at ? new Date(at).toLocaleString("bg-BG",{dateStyle:"short",timeStyle:"short"}) : "";
+  const who=by ? (by===user?.email ? "от вас" : "от "+by) : "";
+  const r=ROLE_LABEL[role]+(role==="editor"&&!myEmp?" (без свързан служител)":"");
+  setStatus("ok", `${r}${t?` · последна промяна ${t} ${who}`:""}`);
+}
+
+function startApp(){
+  $("#hdr").hidden=false;
+  $("#userEmail").textContent=user?user.email:"";
+  applyRoleClasses();
+  const ys=leavesInYear(UI.year).length;
+  if(!ys && DB.leaves.length){ // ако текущата година е празна – покажи последната с данни
+    const last=DB.leaves.map(l=>+l.start.slice(0,4)).sort().pop(); if(last && last<UI.year) { UI.year=last; UI.month=0; }
+  }
+  render();
+}
+function setView(v){ UI.view=v; render(); window.scrollTo(0,0); }
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$("#yPrev").onclick=()=>{ UI.year--; render(); };
+$("#yNext").onclick=()=>{ UI.year++; render(); };
+$("#btnAdd").onclick=()=>leaveDialog(null, role==="editor"?{emp:myEmp}:{});
+$("#btnPrint").onclick=()=>window.print();
+$("#btnOut").onclick=()=>{ if(confirm("Изход от профила?")) backend.signOut(); };
+$("#dlg").addEventListener("close",()=>{ if(needRender){ needRender=false; render(); } });
+
+function render(){
+  if(!DB) return;
+  applyRoleClasses();
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===UI.view));
+  $("#yLbl").textContent=UI.year;
+  $("#hdrCompany").textContent=DB.settings.company||"";
+  setStatusLine();
+  const m=$("#main");
+  if(UI.view==="users" && !isAdmin()) UI.view="year";
+  ({year:renderYear,month:renderMonth,list:renderList,emps:renderEmps,settings:renderSettings,users:renderUsers})[UI.view](m);
+}
+function legendHTML(){
+  return `<div class="legend">${DB.positions.map(p=>`<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join("")}
+    <span><i style="background:var(--weekend)"></i>Почивни</span><span><i style="background:var(--holiday)"></i>Празници</span></div>`;
+}
+function printHead(title){
+  return `<div class="print-only ph"><div style="width:120px"></div><h1>${title}</h1><div style="width:120px;text-align:right;font-size:13px;font-weight:700">${UI.year}</div></div>`;
+}
+function printFoot(){
+  const s=DB.settings;
+  return `<div class="print-only pf"><div>Дата: ${bg(todayISO())} г.<br>${esc(s.company)}</div>
+    <div>Утвърдил: ____________ ${s.manager?`/${esc(s.manager)}/`:""}<br><span style="padding-left:70px">${s.managerTitle?`(${esc(s.managerTitle)})`:""}</span></div></div>`;
+}
+
+/* =========================================================
+   Изглед: ГОДИНА (по седмици, като в Excel)
+   ========================================================= */
+function weeksOfYear(y){
+  const jan1=`${y}-01-01`, dec31=`${y}-12-31`;
+  let mon=add(jan1, -((dow(jan1)+6)%7));
+  const out=[];
+  while(mon<=dec31){
+    const days=range(mon,add(mon,4)).filter(d=>d.startsWith(y+"-"));
+    const thu=add(mon,3);
+    const month = thu.startsWith(y+"-") ? +thu.slice(5,7)-1 : (thu<jan1?0:11);
+    out.push({mon, days, month, hol:days.filter(isHoliday), work:days.filter(isWork).length});
+    mon=add(mon,7);
+  }
+  return out;
+}
+function renderYear(m){
+  const y=String(UI.year), weeks=weeksOfYear(y), emps=employeesForYear(y), lv=leavesInYear(y);
+  // карта emp -> set от дни отпуск
+  const offDays=new Map();
+  for(const l of lv){ const s=offDays.get(l.emp)||new Set(); for(const d of range(l.start,l.end)) if(d.startsWith(y+"-") && isWork(d)) s.add(d); offDays.set(l.emp,s); }
+  // месечни заглавия
+  const spans=[]; weeks.forEach((w,i)=>{ if(!spans.length||spans.at(-1).m!==w.month) spans.push({m:w.month,n:1,i}); else spans.at(-1).n++; });
+  const firstIdx=new Set(spans.map(s=>s.i));
+  let h=`${printHead("Г Р А Ф И К<br>за използване на годишния платен отпуск от работещите във фирмата")}
+  <div class="toolbar"><h2>Година ${y}</h2><span class="hint">Числото в клетката = работни дни отпуск през седмицата. Кликнете клетка, за да отворите месеца.</span><div class="spacer"></div>${legendHTML()}</div>
+  <div class="card gridwrap"><table class="grid"><thead><tr>
+    <th class="sk c-no" rowspan="2">№</th><th class="sk c-name" rowspan="2">Име на служителя</th><th class="sk c-pos" rowspan="2">Длъжност</th><th class="sk c-sum" rowspan="2">Общо<br>дни</th>
+    ${spans.map(s=>`<th class="mo" colspan="${s.n}">${MONTHS[s.m]}</th>`).join("")}
+    <th class="c-extra" rowspan="2" style="min-width:64px">Полаг.</th><th class="c-extra" rowspan="2" style="min-width:64px">Остатък</th></tr><tr>
+    ${weeks.map((w,i)=>`<th class="wk ${w.hol.length?"hol":""} ${firstIdx.has(i)?"first-in-month":""}" title="${bgShort(w.mon)}–${bgShort(add(w.mon,4))}${w.hol.length?"\nПразник: "+w.hol.map(bgShort).join(", "):""}">${+w.mon.slice(8)}<small>${w.hol.length?w.work+"д":i+1}</small></th>`).join("")}
+  </tr></thead><tbody>`;
+  const offCount=weeks.map(()=>new Set());
+  emps.forEach((e,idx)=>{
+    const s=offDays.get(e.id)||new Set(), col=posColor(e.position);
+    const total=s.size, allow=e.allowance??DB.settings.defaultAllowance, rest=allow-total;
+    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name">${esc(e.name)}</td>
+      <td class="sk c-pos"><span style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td><td class="sk c-sum">${total||""}</td>`;
+    weeks.forEach((w,i)=>{
+      const days=w.days.filter(d=>s.has(d));
+      if(days.length) offCount[i].add(e.id);
+      h+=`<td class="wk ${days.length?"has":""} ${firstIdx.has(i)?"first-in-month":""}" data-m="${w.month}" ${days.length?`style="background:${col};color:${textColor(col)}" title="${esc(e.name)}: ${days.map(bgShort).join(", ")}"`:""}>${days.length||""}</td>`;
+    });
+    h+=`<td class="c-extra">${allow}</td><td class="c-extra ${rest<0?"neg":""}">${rest}</td></tr>`;
+  });
+  if(!emps.length) h+=`<tr><td colspan="${weeks.length+6}" style="padding:24px" class="muted">Няма служители. Добавете ги от „Служители“.</td></tr>`;
+  h+=`</tbody><tfoot><tr><td class="sk c-no"></td><td class="sk c-name">Отсъстващи (бр. хора)</td><td class="sk c-pos"></td><td class="sk c-sum"></td>
+    ${offCount.map((s,i)=>`<td class="wk ${firstIdx.has(i)?"first-in-month":""}">${s.size||""}</td>`).join("")}<td class="c-extra"></td><td class="c-extra"></td></tr></tfoot></table></div>${printFoot()}`;
+  m.innerHTML=h;
+  m.querySelectorAll("td.wk[data-m]").forEach(td=>td.onclick=()=>{ UI.month=+td.dataset.m; setView("month"); });
+}
+
+/* =========================================================
+   Изглед: МЕСЕЦ (по дни) – маркирайте дни с мишката, за да добавите отпуск
+   ========================================================= */
+function renderMonth(m){
+  const y=String(UI.year), mo=UI.month, mm=String(mo+1).padStart(2,"0");
+  const first=`${y}-${mm}-01`, last=F(new Date(Date.UTC(+y,mo+1,0)));
+  const days=range(first,last), today=todayISO(), emps=employeesForYear(y);
+  const lv=DB.leaves.filter(l=>l.start<=last && l.end>=first);
+  let h=`${printHead(`График на отпуските – ${MONTHS[mo]} ${y}`)}
+  <div class="toolbar">
+    <button class="btn icon" id="mPrev">‹</button><h2 style="min-width:150px;text-align:center;margin:0">${MONTHS[mo]} ${y}</h2><button class="btn icon" id="mNext">›</button>
+    <span class="hint eo">${role==="editor"?"Маркирайте дни на вашия ред (натиснете и плъзнете) за нов отпуск · кликнете ваш отпуск за редакция":"Маркирайте дни с мишката (натиснете и плъзнете) за нов отпуск · кликнете цветна клетка за редакция"}</span>
+    <div class="spacer"></div>${legendHTML()}</div>
+  <div class="card gridwrap"><table class="grid" id="mgrid"><thead><tr>
+    <th class="sk c-no" rowspan="2">№</th><th class="sk c-name" rowspan="2">Име на служителя</th><th class="sk c-pos" rowspan="2">Длъжност</th><th class="sk c-sum" rowspan="2">Дни<br>месец</th>
+    <th colspan="${days.length}">${MONTHS[mo]}</th><th class="c-extra" rowspan="2" style="min-width:70px">Остатък<br>${y}</th></tr><tr>
+    ${days.map(d=>`<th class="d ${isWeekend(d)?"we":""} ${isHoliday(d)?"hd":""} ${d===today?"td":""}" title="${bg(d)}${isHoliday(d)?" – празник":""}">${+d.slice(8)}<small>${WD[dow(d)]}</small></th>`).join("")}
+  </tr></thead><tbody>`;
+  const cnt=days.map(()=>0);
+  emps.forEach((e,idx)=>{
+    const col=posColor(e.position), my=lv.filter(l=>l.emp===e.id);
+    let monthDays=0;
+    const cells=days.map((d,i)=>{
+      const hit=my.filter(l=>l.start<=d && l.end>=d);
+      const cls=["d", isWeekend(d)?"we":"", isHoliday(d)?"hd":""];
+      if(hit.length){
+        cls.push("lv"); if(hit.length>1) cls.push("ov");
+        if(isWork(d)){ monthDays++; cnt[i]++; }
+        const l=hit[0];
+        return `<td class="${cls.join(" ")}" data-e="${e.id}" data-d="${d}" data-l="${l.id}" style="background:${col}" title="${esc(e.name)}: ${rangeText(l.start,l.end)}${l.note?" – "+esc(l.note):""}"></td>`;
+      }
+      return `<td class="${cls.join(" ")}" data-e="${e.id}" data-d="${d}"></td>`;
+    }).join("");
+    const rest=(e.allowance??DB.settings.defaultAllowance)-usedDays(e.id,y);
+    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name">${esc(e.name)}</td>
+      <td class="sk c-pos"><span style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td><td class="sk c-sum">${monthDays||""}</td>${cells}<td class="c-extra ${rest<0?"neg":""}">${rest}</td></tr>`;
+  });
+  h+=`</tbody><tfoot><tr><td class="sk c-no"></td><td class="sk c-name">Отсъстващи (бр. хора)</td><td class="sk c-pos"></td><td class="sk c-sum"></td>
+    ${days.map((d,i)=>`<td class="d ${isWeekend(d)?"we":""} ${isHoliday(d)?"hd":""}">${isWork(d)&&cnt[i]?cnt[i]:""}</td>`).join("")}<td class="c-extra"></td></tr></tfoot></table></div>${printFoot()}`;
+  m.innerHTML=h;
+  $("#mPrev").onclick=()=>{ if(UI.month===0){UI.month=11;UI.year--;} else UI.month--; render(); };
+  $("#mNext").onclick=()=>{ if(UI.month===11){UI.month=0;UI.year++;} else UI.month++; render(); };
+  // маркиране с мишката
+  const grid=$("#mgrid"); let drag=null;
+  const clear=()=>grid.querySelectorAll("td.sel").forEach(t=>t.classList.remove("sel"));
+  const paint=()=>{ clear(); const [a,b]=[drag.a,drag.b].sort(); grid.querySelectorAll(`td[data-e="${drag.e}"]`).forEach(t=>{ if(t.dataset.d>=a&&t.dataset.d<=b) t.classList.add("sel"); }); };
+  grid.addEventListener("mousedown",ev=>{
+    const td=ev.target.closest("td[data-d]"); if(!td||ev.button!==0||!canEditEmp(td.dataset.e)) return;
+    ev.preventDefault();
+    drag={e:td.dataset.e,a:td.dataset.d,b:td.dataset.d,l:td.dataset.l||null,moved:false}; paint();
+  });
+  grid.addEventListener("mouseover",ev=>{
+    if(!drag) return; const td=ev.target.closest(`td[data-e="${drag.e}"]`); if(!td) return;
+    if(td.dataset.d!==drag.b){ drag.b=td.dataset.d; drag.moved=true; paint(); }
+  });
+  const up=()=>{
+    if(!drag) return; const d=drag; drag=null;
+    if(d.l && !d.moved){ clear(); leaveDialog(DB.leaves.find(l=>l.id===d.l)); return; }
+    let [a,b]=[d.a,d.b].sort();
+    // ако е кликнат само почивен ден – не прави нищо
+    if(a===b && !isWork(a)){ clear(); return; }
+    leaveDialog(null,{emp:d.e,start:a,end:b}).then(clear);
+  };
+  document.onmouseup=up;
+}
+
+/* =========================================================
+   Изглед: ОТПУСКИ (хронология)
+   ========================================================= */
+function renderList(m){
+  const y=String(UI.year);
+  let rows=leavesInYear(y).slice().sort((a,b)=>a.start.localeCompare(b.start)||(emp(a.emp)?.name||"").localeCompare(emp(b.emp)?.name||"","bg"));
+  if(UI.filterEmp) rows=rows.filter(l=>l.emp===UI.filterEmp);
+  if(UI.q){ const q=UI.q.toLowerCase(); rows=rows.filter(l=>(emp(l.emp)?.name||"").toLowerCase().includes(q)||(l.note||"").toLowerCase().includes(q)); }
+  const total=rows.reduce((s,l)=>s+workDays(l.start,l.end,y),0);
+  let h=`${printHead(`Хронология на отпуските ${y}`)}<div class="toolbar"><h2>Отпуски ${y}</h2>
+    <select id="fEmp"><option value="">Всички служители</option>${sortedEmployees().map(e=>`<option value="${e.id}" ${UI.filterEmp===e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>
+    <input type="text" id="fQ" placeholder="Търсене…" value="${esc(UI.q)}" style="width:180px">
+    <span class="muted">${rows.length} записа · ${dni(total)}</span><div class="spacer"></div>
+    <button class="btn" id="csv">Експорт CSV</button></div>
+  <div class="card"><table class="list"><thead><tr><th>Период</th><th>Служител</th><th>Длъжност</th><th class="num">Раб. дни</th><th>Бележка</th><th class="no-print eo"></th></tr></thead><tbody>`;
+  for(const l of rows){
+    const e=emp(l.emp)||{name:"(изтрит служител)",position:""}, col=posColor(e.position);
+    h+=`<tr><td>${rangeText(l.start,l.end)}</td><td>${esc(e.name)}</td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
+      <td class="num">${workDays(l.start,l.end,y)}</td><td class="muted">${esc(l.note)}</td>
+      <td class="act no-print eo">${canEditEmp(l.emp)?`<button class="btn small" data-ed="${l.id}">Редакция</button> <button class="btn small danger" data-del="${l.id}">Изтрий</button>`:""}</td></tr>`;
+  }
+  if(!rows.length) h+=`<tr><td colspan="6" class="muted" style="padding:24px">Няма отпуски за ${y}.</td></tr>`;
+  h+=`</tbody></table></div>`;
+  m.innerHTML=h;
+  $("#fEmp").onchange=e=>{ UI.filterEmp=e.target.value; render(); };
+  $("#fQ").oninput=e=>{ UI.q=e.target.value; const p=e.target.selectionStart; render(); const i=$("#fQ"); i.focus(); i.setSelectionRange(p,p); };
+  m.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>leaveDialog(DB.leaves.find(l=>l.id===b.dataset.ed)));
+  m.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteLeave(b.dataset.del));
+  $("#csv").onclick=()=>{
+    const lines=[["Начало","Край","Служител","Длъжност","Работни дни","Бележка"]];
+    rows.forEach(l=>{ const e=emp(l.emp)||{}; lines.push([bg(l.start),bg(l.end),e.name||"",e.position||"",workDays(l.start,l.end,y),l.note||""]); });
+    download(`otpuski-${y}.csv`, "﻿"+lines.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv");
+  };
+}
+function deleteLeave(id){
+  const l=DB.leaves.find(x=>x.id===id); if(!l) return;
+  if(!confirm(`Да изтрия ли отпуска на ${emp(l.emp)?.name||""} (${rangeText(l.start,l.end)})?`)) return;
+  return removeLeave(l,"Отпускът е изтрит");
+}
+
+/* =========================================================
+   Диалог: нов / редакция на отпуск
+   ========================================================= */
+function leaveDialog(leave, preset={}){
+  if(!canWriteLeaves() || (leave && !canEditEmp(leave.emp))) return Promise.resolve(false);
+  return new Promise(resolve=>{
+    const isNew=!leave;
+    const L=leave?{...leave}:{emp:preset.emp||UI.filterEmp||"",start:preset.start||"",end:preset.end||preset.start||"",note:""};
+    if(role==="editor") L.emp=myEmp;
+    const emps=sortedEmployees().filter(e=>(e.active!==false || e.id===L.emp) && canEditEmp(e.id));
+    const f=$("#dlgForm");
+    f.innerHTML=`<div class="dlg-h">${isNew?"Нов отпуск":"Редакция на отпуск"}</div>
+      <div class="dlg-b">
+        <label>Служител<select name="emp" required ${role==="editor"?"disabled":""}><option value="">— изберете —</option>${emps.map(e=>`<option value="${e.id}" ${e.id===L.emp?"selected":""}>${esc(e.name)} (${esc(e.position)})</option>`).join("")}</select></label>
+        <div class="two"><label>Начало<input type="date" name="start" value="${L.start}" required></label><label>Край<input type="date" name="end" value="${L.end}" required></label></div>
+        <label>Бележка<input type="text" name="note" value="${esc(L.note)}" placeholder="по желание (напр. № на заповед)"></label>
+        <div id="dlgInfo"></div>
+      </div>
+      <div class="dlg-f">${isNew?"":`<button type="button" class="btn danger" id="dDel" style="margin-right:auto">Изтрий</button>`}
+        <button type="button" class="btn" id="dCancel">Отказ</button><button type="submit" class="btn primary" id="dOk">Запиши</button></div>`;
+    const dlg=$("#dlg");
+    const val=()=>({emp:f.emp.value,start:f.start.value,end:f.end.value,note:f.note.value.trim()});
+    const check=()=>{
+      const v=val(), box=$("#dlgInfo"); let html="", bad=false;
+      if(v.start && (!v.end || v.end<v.start)){ f.end.value=v.start; v.end=v.start; }
+      if(v.start&&v.end){
+        const n=workDays(v.start,v.end);
+        html+=`<div class="calc">Работни дни: <b>${n}</b> <span class="muted">(без събота, неделя и празници)</span></div>`;
+        if(n===0){ html+=`<div class="msg warn">Периодът не съдържа работни дни.</div>`; }
+        if(v.emp){
+          const own=DB.leaves.filter(l=>l.emp===v.emp && l.id!==L.id && l.start<=v.end && l.end>=v.start);
+          if(own.length){ bad=true; html+=`<div class="msg err">Припокрива се с вече въведен отпуск на същия служител:
+            ${own.map(l=>`<div class="ovl"><span><b>${rangeText(l.start,l.end)}</b> · ${dni(workDays(l.start,l.end))}${l.note?` · ${esc(l.note)}`:""}</span>
+            ${canEditEmp(l.emp)?`<button type="button" class="btn small danger" data-ovdel="${l.id}">Изтрий този отпуск</button>`:""}</div>`).join("")}</div>`; }
+          const e=emp(v.emp); const years=[...new Set([v.start.slice(0,4),v.end.slice(0,4)])];
+          for(const y of years){
+            const allow=e.allowance??DB.settings.defaultAllowance;
+            const used=usedDays(v.emp,y)-(leave&&leave.emp===v.emp?workDays(leave.start,leave.end,y):0)+workDays(v.start,v.end,y);
+            if(used>allow) html+=`<div class="msg warn">За ${y} ще станат ${used} дни при полагаеми ${allow} (превишение ${used-allow}).</div>`;
+            else html+=`<div class="hint">${y}: използвани ${used} от ${allow} · остават ${allow-used}</div>`;
+          }
+        }
+        const others=DB.leaves.filter(l=>l.emp!==v.emp && l.start<=v.end && l.end>=v.start);
+        if(others.length){
+          const me=v.emp?emp(v.emp):null;
+          html+=`<div class="msg info">В същия период отсъстват:<ul>${others.sort((a,b)=>a.start.localeCompare(b.start)).map(l=>{const o=emp(l.emp)||{}; const same=me&&o.position===me.position; return `<li>${same?"<b>":""}${esc(o.name)} (${esc(o.position)})${same?"</b>":""} – ${rangeText(l.start,l.end)}</li>`;}).join("")}</ul></div>`;
+        }
+      }
+      box.innerHTML=html; $("#dOk").disabled=bad;
+    };
+    f.oninput=check; check();
+    // изтриване на припокриващ се отпуск директно от диалога
+    $("#dlgInfo").onclick=async ev=>{
+      const b=ev.target.closest("[data-ovdel]"); if(!b) return;
+      const x=DB.leaves.find(l=>l.id===b.dataset.ovdel); if(!x) return check();
+      if(!confirm(`Да изтрия ли отпуска на ${emp(x.emp)?.name||""} (${rangeText(x.start,x.end)})?`)) return;
+      b.disabled=true;
+      await removeLeave(x,"Старият отпуск е изтрит");
+      check();
+    };
+    const close=r=>{ dlg.close(); resolve(r); };
+    $("#dCancel").onclick=()=>close(false);
+    if(!isNew) $("#dDel").onclick=async()=>{ dlg.close(); await deleteLeave(L.id); resolve(true); };
+    f.onsubmit=async ev=>{
+      ev.preventDefault();
+      const v=val(); if(!v.emp||!v.start||!v.end) return toast("Попълнете служител, начало и край",true);
+      dlg.close();
+      let ok;
+      if(!isNew && !DB.leaves.some(l=>l.id===L.id)){ toast("Записът вече е изтрит от друг потребител.",true); return resolve(false); }
+      ok=await saveLeaveRec(v, isNew?null:leave);
+      resolve(ok);
+    };
+    dlg.onclose=()=>resolve(false);
+    dlg.showModal(); (isNew&&!L.emp?f.emp:f.start).focus();
+  });
+}
+
+/* =========================================================
+   Изглед: СЛУЖИТЕЛИ
+   ========================================================= */
+function renderEmps(m){
+  const y=String(UI.year), list=sortedEmployees();
+  let h=`<div class="toolbar"><h2>Служители</h2><span class="muted">Използвани / остатък за ${y}</span><div class="spacer"></div><button class="btn primary ao" id="eAdd">+ Служител</button></div>
+  <div class="card"><table class="list"><thead><tr><th>№</th><th>Име</th><th>Длъжност</th><th class="num">Полагаеми</th><th class="num">Използвани ${y}</th><th class="num">Остатък</th><th>Статус</th><th class="ao"></th></tr></thead><tbody>`;
+  list.forEach((e,i)=>{
+    const col=posColor(e.position), allow=e.allowance??DB.settings.defaultAllowance, used=usedDays(e.id,y), rest=allow-used;
+    h+=`<tr style="${e.active===false?"opacity:.55":""}"><td>${i+1}</td><td><b>${esc(e.name)}</b></td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
+      <td class="num">${allow}</td><td class="num">${used}</td><td class="num ${rest<0?"neg":""}">${rest}</td><td>${e.active===false?"Неактивен":"Активен"}</td>
+      <td class="act ao"><button class="btn small" data-up="${e.id}" ${i===0?"disabled":""} title="Нагоре">↑</button> <button class="btn small" data-dn="${e.id}" ${i===list.length-1?"disabled":""} title="Надолу">↓</button>
+      <button class="btn small" data-ed="${e.id}">Редакция</button></td></tr>`;
+  });
+  if(!list.length) h+=`<tr><td colspan="8" class="muted" style="padding:24px">Все още няма служители.</td></tr>`;
+  h+=`</tbody></table></div>`;
+  m.innerHTML=h;
+  $("#eAdd").onclick=()=>empDialog(null);
+  m.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>empDialog(emp(b.dataset.ed)));
+  const move=(id,dir)=>{
+    const ids=sortedEmployees().map(e=>e.id); const i=ids.indexOf(id), j=i+dir; if(j<0||j>=ids.length) return;
+    [ids[i],ids[j]]=[ids[j],ids[i]];
+    commit(d=>{ ids.forEach((x,k)=>{ const e=d.employees.find(z=>z.id===x); if(e) e.order=k+1; }); });
+  };
+  m.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>move(b.dataset.up,-1));
+  m.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>move(b.dataset.dn,1));
+}
+function empDialog(e){
+  if(!isAdmin()) return;
+  const isNew=!e; const E=e?{...e}:{name:"",position:DB.positions[0]?.name||"",allowance:DB.settings.defaultAllowance,active:true};
+  const has=e?DB.leaves.some(l=>l.emp===e.id):false;
+  const f=$("#dlgForm"), dlg=$("#dlg");
+  f.innerHTML=`<div class="dlg-h">${isNew?"Нов служител":"Редакция на служител"}</div><div class="dlg-b">
+    <label>Име и фамилия<input type="text" name="name" value="${esc(E.name)}" required></label>
+    <div class="two"><label>Длъжност<select name="position">${DB.positions.map(p=>`<option ${p.name===E.position?"selected":""}>${esc(p.name)}</option>`).join("")}</select></label>
+    <label>Полагаеми дни / година<input type="number" name="allowance" min="0" max="365" value="${E.allowance??20}"></label></div>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="active" ${E.active!==false?"checked":""} style="width:auto"> Активен (неактивните се показват само в години, в които имат отпуск)</label>
+  </div><div class="dlg-f">${isNew?"":`<button type="button" class="btn danger" id="eDel" style="margin-right:auto" ${has?'disabled title="Има въведени отпуски – маркирайте като неактивен"':""}>Изтрий</button>`}
+  <button type="button" class="btn" id="eCancel">Отказ</button><button type="submit" class="btn primary">Запиши</button></div>`;
+  $("#eCancel").onclick=()=>dlg.close();
+  if(!isNew) $("#eDel").onclick=()=>{ if(confirm(`Да изтрия ли ${e.name}?`)){ dlg.close(); commit(d=>{ d.employees=d.employees.filter(x=>x.id!==e.id); },"Служителят е изтрит"); } };
+  f.onsubmit=ev=>{
+    ev.preventDefault();
+    const v={name:f.name.value.trim(),position:f.position.value,allowance:+f.allowance.value||0,active:f.active.checked};
+    if(!v.name) return;
+    dlg.close();
+    if(isNew){ const rec={id:uid(),...v,order:Math.max(0,...DB.employees.map(x=>x.order||0))+1}; commit(d=>{ d.employees.push(rec); },"Служителят е добавен"); }
+    else commit(d=>{ const x=d.employees.find(z=>z.id===e.id); if(x) Object.assign(x,v); },"Записано");
+  };
+  dlg.onclose=null; dlg.showModal(); f.name.focus();
+}
+
+/* =========================================================
+   Изглед: ПОТРЕБИТЕЛИ (само администратор)
+   ========================================================= */
+function renderUsers(m){
+  const order={admin:0,editor:1,viewer:2};
+  const list=(usersList||[]).slice().sort((a,b)=>(order[a.role]??9)-(order[b.role]??9) || a.email.localeCompare(b.email));
+  let h=`<div class="toolbar"><h2>Потребители</h2><span class="hint">Кой може да влиза в графика и какво може да прави</span><div class="spacer"></div><button class="btn primary" id="uAdd">+ Потребител</button></div>
+  <div class="card"><table class="list"><thead><tr><th>Имейл</th><th>Роля</th><th>Служител</th><th>Добавен</th><th></th></tr></thead><tbody>`;
+  for(const u of list){
+    const e=u.emp?emp(u.emp):null;
+    h+=`<tr><td><b>${esc(u.email)}</b>${u.email===user.email?' <span class="muted">(вие)</span>':""}</td>
+      <td><span class="role ${esc(u.role)}">${ROLE_LABEL[u.role]||esc(u.role)}</span></td>
+      <td>${e?esc(e.name):(u.role==="editor"?'<span class="neg">не е избран</span>':'<span class="muted">—</span>')}</td>
+      <td class="muted">${u.addedAt?new Date(u.addedAt).toLocaleDateString("bg-BG"):""}${u.addedBy?" · "+esc(u.addedBy):""}</td>
+      <td class="act"><button class="btn small" data-ue="${esc(u.email)}">Редакция</button> <button class="btn small" data-ur="${esc(u.email)}" title="Изпраща имейл с линк за нова парола">Линк за парола</button> <button class="btn small danger" data-ud="${esc(u.email)}">Премахни</button></td></tr>`;
+  }
+  if(!list.length) h+=`<tr><td colspan="5" class="muted" style="padding:24px">${usersList?"Няма потребители.":"Зареждане…"}</td></tr>`;
+  h+=`</tbody></table></div>
+  <div class="card sec" style="margin-top:14px"><div class="kv">
+    <div><span class="role admin">Администратор</span></div><div>Всичко: отпуски на всички, служители, настройки, празници, потребители, архиви и импорт.</div>
+    <div><span class="role editor">Редактор</span></div><div>Вижда целия график; добавя, редактира и трие <b>само своите</b> отпуски (на свързания служител).</div>
+    <div><span class="role">Само преглед</span></div><div>Вижда графика, печата и изтегля; не може да променя нищо.</div>
+  </div></div>`;
+  m.innerHTML=h;
+  $("#uAdd").onclick=()=>userDialog(null);
+  m.querySelectorAll("[data-ue]").forEach(b=>b.onclick=()=>userDialog(list.find(u=>u.email===b.dataset.ue)));
+  m.querySelectorAll("[data-ur]").forEach(b=>b.onclick=async()=>{
+    try{ await backend.resetPassword(b.dataset.ur); toast(`Изпратен е линк за нова парола на ${b.dataset.ur}`); }catch(e){ toast(errText(e),true); }
+  });
+  m.querySelectorAll("[data-ud]").forEach(b=>b.onclick=async()=>{
+    const u=list.find(x=>x.email===b.dataset.ud); if(!u) return;
+    if(u.email===user.email) return toast("Не можете да премахнете собствения си достъп",true);
+    if(!confirm(`Да премахна ли достъпа на ${u.email}?\nПрофилът за вход остава, но вече няма да вижда и променя графика.`)) return;
+    try{ await backend.deleteUser(u.email); toast("Достъпът е премахнат"); }catch(e){ toast(errText(e),true); }
+  });
+}
+function userDialog(u){
+  if(!isAdmin()) return;
+  const isNew=!u, U=u?{...u}:{email:"",role:"editor",emp:""};
+  const linked=new Map((usersList||[]).filter(x=>x.emp && x.email!==U.email).map(x=>[x.emp,x.email]));
+  const f=$("#dlgForm"), dlg=$("#dlg");
+  f.innerHTML=`<div class="dlg-h">${isNew?"Нов потребител":"Редакция на потребител"}</div><div class="dlg-b">
+    <label>Имейл<input type="email" name="email" value="${esc(U.email)}" ${isNew?"required":"disabled"}></label>
+    <label>Роля<select name="role">${["admin","editor","viewer"].map(r=>`<option value="${r}" ${U.role===r?"selected":""}>${ROLE_LABEL[r]}</option>`).join("")}</select></label>
+    <label>Служител (чиито отпуски може да променя)<select name="emp"><option value="">— няма —</option>${sortedEmployees().filter(e=>e.active!==false||e.id===U.emp).map(e=>`<option value="${e.id}" ${U.emp===e.id?"selected":""}>${esc(e.name)} (${esc(e.position)})${linked.has(e.id)?" – свързан с "+esc(linked.get(e.id)):""}</option>`).join("")}</select></label>
+    ${isNew?`<label>Начална парола<input type="text" name="pw" placeholder="оставете празно – ще получи имейл за задаване на парола" autocomplete="off"></label>`:""}
+    <div id="uInfo"></div>
+  </div><div class="dlg-f"><button type="button" class="btn" id="uCancel">Отказ</button><button type="submit" class="btn primary" id="uOk">${isNew?"Добави":"Запиши"}</button></div>`;
+  const info=()=>{ const r=f.role.value; $("#uInfo").innerHTML = r==="editor"&&!f.emp.value ? `<div class="msg warn">Изберете служител – редакторът може да променя само неговите отпуски.</div>` : ""; };
+  f.oninput=info; info();
+  $("#uCancel").onclick=()=>dlg.close();
+  f.onsubmit=async ev=>{
+    ev.preventDefault();
+    const email=(isNew?f.email.value:U.email).trim().toLowerCase(), r=f.role.value, empId=f.emp.value||null;
+    if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(email)) return toast("Невалиден имейл",true);
+    if(r==="editor" && !empId) return toast("Изберете служител за редактора",true);
+    if(isNew && (usersList||[]).some(x=>x.email===email)) return toast("Този имейл вече е в списъка",true);
+    const admins=(usersList||[]).filter(x=>x.role==="admin");
+    if(!isNew && U.role==="admin" && r!=="admin" && admins.length<=1) return toast("Трябва да остане поне един администратор",true);
+    if(!isNew && U.email===user.email && r!=="admin" && !confirm("Ще загубите администраторските си права. Да продължа ли?")) return;
+    const btn=$("#uOk"); btn.disabled=true; btn.textContent="Записване…";
+    try{
+      let msg="Записано";
+      if(isNew){
+        const pw=f.pw.value.trim();
+        if(pw && pw.length<6){ btn.disabled=false; btn.textContent="Добави"; return toast("Паролата трябва да е поне 6 знака",true); }
+        const st=await backend.createAccount(email, pw || (uid()+uid()+"!A1"));
+        await backend.setUser(email,{role:r, emp:empId, addedBy:user.email, addedAt:nowISO()});
+        if(!pw){ await backend.resetPassword(email); msg=`Добавен. Изпратен е имейл до ${email} за задаване на парола.`; }
+        else msg = st==="exists" ? "Добавен. Профилът за вход вече съществуваше – паролата не е променена." : "Добавен. Съобщете му имейла и паролата.";
+      }else{
+        await backend.setUser(email,{...U, email:undefined, role:r, emp:empId});
+      }
+      dlg.close(); toast(msg);
+    }catch(e){ console.error(e); btn.disabled=false; btn.textContent=isNew?"Добави":"Запиши"; toast(errText(e),true); }
+  };
+  dlg.onclose=null; dlg.showModal(); (isNew?f.email:f.role).focus();
+}
+
+/* =========================================================
+   Изглед: НАСТРОЙКИ
+   ========================================================= */
+function renderSettings(m){
+  const y=String(UI.year), s=DB.settings;
+  const custom=!!DB.holidays[y], hols=[...holidaySet(y)].sort();
+  m.innerHTML=`<div class="toolbar"><h2>Настройки</h2></div><div class="cols">
+  <div class="card sec ao"><h3>Фирма и подпис (за печат)</h3>
+    <div class="row"><label>Фирма</label><input type="text" id="sCo" value="${esc(s.company)}" style="flex:1"></div>
+    <div class="row"><label>Утвърдил</label><input type="text" id="sMg" value="${esc(s.manager)}" style="flex:1"></div>
+    <div class="row"><label>Длъжност</label><input type="text" id="sMt" value="${esc(s.managerTitle)}" style="flex:1"></div>
+    <div class="row"><label>Полагаеми по подразб.</label><input type="number" id="sAl" value="${s.defaultAllowance}" min="0" style="width:80px"> <span class="hint">дни за нови служители</span></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary" id="sSave">Запиши</button></div>
+  </div>
+  <div class="card sec ao"><h3>Празници ${y}</h3>
+    <div class="hint">${custom?"Ръчно редактиран списък.":"Изчислени автоматично (официалните празници в България, вкл. Великден и пренасяния)."} Тези дни не се броят за отпуск.</div>
+    <div class="chips">${hols.map(d=>`<span class="chip">${bg(d)} <small class="muted">${WD[dow(d)]}</small><button data-rm="${d}" title="Премахни">×</button></span>`).join("")}</div>
+    <div class="row"><input type="date" id="hAdd" min="${y}-01-01" max="${y}-12-31"><button class="btn" id="hAddB">Добави ден</button>
+      ${custom?`<button class="btn" id="hReset">Върни официалните</button>`:""}</div>
+    <div class="hint">Добавете тук и допълнителни почивни дни, обявени от правителството.</div>
+  </div>
+  <div class="card sec ao"><h3>Длъжности и цветове</h3>
+    ${DB.positions.map((p,i)=>`<div class="row"><input type="color" data-pc="${i}" value="${p.color}" style="width:38px;height:30px;padding:2px">
+      <input type="text" data-pn="${i}" value="${esc(p.name)}" style="width:150px">
+      <button class="btn small danger" data-pd="${i}" ${DB.employees.some(e=>e.position===p.name)?"disabled title='Има служители с тази длъжност'":""}>Премахни</button></div>`).join("")}
+    <div class="row"><button class="btn" id="pAdd">+ Длъжност</button><span class="spacer"></span><button class="btn primary" id="pSave">Запиши</button></div>
+  </div>
+  <div class="card sec"><h3>База данни</h3>
+    <div class="kv">
+      <div>Съхранение</div><div>Google Firebase (Cloud Firestore)</div>
+      <div>Вашият профил</div><div>${esc(user.email)} · ${ROLE_LABEL[role]}${myEmp&&emp(myEmp)?" · "+esc(emp(myEmp).name):""}</div>
+      <div>Версия</div><div>${DB.rev}</div>
+      <div>Последна промяна</div><div>${DB.updatedAt?new Date(DB.updatedAt).toLocaleString("bg-BG"):"—"}${DB.updatedBy?" · "+esc(DB.updatedBy):""}</div>
+      <div>Записи</div><div>${DB.employees.length} служители · ${DB.leaves.length} отпуска</div>
+    </div>
+    <p class="hint ao">При първата промяна за всеки ден автоматично се пази архивно копие.</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="dDown">Изтегли копие (JSON)</button>
+      <button class="btn ao" id="dBk">Архивни копия…</button>
+      <label class="btn ao">Импорт от файл…<input type="file" id="dImp" accept=".json,.js" hidden></label></div>
+    <div id="bkList"></div>
+  </div></div>`;
+  $("#sSave").onclick=()=>{ const v={company:$("#sCo").value.trim(),manager:$("#sMg").value.trim(),managerTitle:$("#sMt").value.trim(),defaultAllowance:+$("#sAl").value||0}; commit(d=>{ Object.assign(d.settings,v); },"Настройките са записани"); };
+  const setHol=list=>commit(d=>{ if(list===null) delete d.holidays[y]; else d.holidays[y]=[...new Set(list)].sort(); },"Празниците са обновени");
+  m.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>setHol(hols.filter(d=>d!==b.dataset.rm)));
+  $("#hAddB").onclick=()=>{ const v=$("#hAdd").value; if(!v||!v.startsWith(y)) return toast(`Изберете дата от ${y}`,true); setHol([...hols,v]); };
+  if(custom) $("#hReset").onclick=()=>{ if(confirm("Да върна ли официалния списък с празници за "+y+"?")) setHol(null); };
+  let pos=DB.positions.map(p=>({...p, old:p.name}));
+  m.querySelectorAll("[data-pc]").forEach(i=>i.oninput=()=>pos[i.dataset.pc].color=i.value);
+  m.querySelectorAll("[data-pn]").forEach(i=>i.oninput=()=>pos[i.dataset.pn].name=i.value.trim());
+  m.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{ const p=pos[b.dataset.pd]; commit(d=>{ d.positions=d.positions.filter(x=>x.name!==p.old); }); });
+  $("#pAdd").onclick=()=>{ const n=prompt("Име на длъжността:"); if(n&&n.trim()) commit(d=>{ if(!d.positions.some(p=>p.name===n.trim())) d.positions.push({name:n.trim(),color:"#B0B7C3"}); }); };
+  $("#pSave").onclick=()=>{
+    if(pos.some(p=>!p.name)) return toast("Името на длъжността не може да е празно",true);
+    if(new Set(pos.map(p=>p.name)).size!==pos.length) return toast("Има повтарящи се длъжности",true);
+    commit(d=>{ for(const p of pos){ const x=d.positions.find(z=>z.name===p.old); if(!x) continue; if(p.name!==p.old) d.employees.forEach(e=>{ if(e.position===p.old) e.position=p.name; }); x.name=p.name; x.color=p.color; } },"Длъжностите са записани");
+  };
+  $("#dDown").onclick=()=>download(`otpuski-db-${todayISO()}.json`, JSON.stringify(DB,null,1), "application/json");
+  $("#dImp").onchange=async ev=>{
+    const f=ev.target.files[0]; ev.target.value=""; if(!f) return;
+    let d; try{ d=parseDB(await f.text()); }catch(e){ return toast(errText(e),true); }
+    if(!confirm(`Импортът ЗАМЕНЯ всички текущи данни с тези от „${f.name}“ (${d.employees.length} служители, ${d.leaves.length} отпуска).\nТекущите данни се запазват в архив. Да продължа ли?`)) return;
+    if(await replaceAll(d,"import")) toast(`Импортирани: ${d.employees.length} служители, ${d.leaves.length} отпуска`);
+  };
+  $("#dBk").onclick=async()=>{
+    const box=$("#bkList"); box.innerHTML='<p class="hint">Зареждане…</p>';
+    try{
+      const list=await backend.listBackups();
+      box.innerHTML=list.length?`<table class="list" style="margin-top:10px"><thead><tr><th>Копие</th><th>Записано</th><th></th></tr></thead><tbody>${list.map(b=>`<tr><td>${esc(b.id)}</td><td class="muted">${b.savedAt?new Date(b.savedAt).toLocaleString("bg-BG",{dateStyle:"short",timeStyle:"short"}):""}${b.by?" · "+esc(b.by):""}</td>
+        <td class="act"><button class="btn small" data-bd="${esc(b.id)}">Изтегли</button> <button class="btn small" data-br="${esc(b.id)}">Възстанови</button></td></tr>`).join("")}</tbody></table>`:'<p class="hint">Все още няма архивни копия.</p>';
+      box.querySelectorAll("[data-bd]").forEach(b=>b.onclick=async()=>{ const d=await backend.getBackup(b.dataset.bd); if(d) download(`otpuski-backup-${b.dataset.bd}.json`, JSON.stringify(d,null,1), "application/json"); });
+      box.querySelectorAll("[data-br]").forEach(b=>b.onclick=async()=>{
+        if(!confirm(`Да възстановя ли данните от копие „${b.dataset.br}“?\nТекущите данни се запазват в архив.`)) return;
+        const d=await backend.getBackup(b.dataset.br); if(d && await replaceAll(d,"restore")) toast("Данните са възстановени");
+      });
+    }catch(e){ box.innerHTML=`<div class="msg err">${esc(errText(e))}</div>`; }
+  };
+}
+function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+
+/* =========================================================
+   Стартиране: настройки → вход → права → данни
+   ========================================================= */
+function screen(html){ $("#hdr").hidden=true; started=false; $("#main").innerHTML=`<div class="card connect">${html}</div>`; }
+function stopWatching(){ unsubs.forEach(u=>{ try{ u(); }catch{} }); unsubs=[]; }
+function resetState(){ role=null; myEmp=null; mainData=null; leavesArr=null; usersList=null; DB=null; started=false; leavesFirst=true; backupDay=null; }
+
+async function boot(){
+  if(window.OTPUSKI_TEST_BACKEND){ backend=window.OTPUSKI_TEST_BACKEND; }
+  else{
+    const cfg=window.FIREBASE_CONFIG;
+    if(!cfg || !cfg.apiKey || /PASTE|ПОСТАВЕТЕ/i.test(JSON.stringify(cfg))){
+      return screen(`<h1>График на отпуските</h1><div class="msg warn">Приложението още не е свързано с Firebase.</div>
+        <p class="hint">Попълнете настройките на вашия Firebase проект във файла <code>firebase-config.js</code> (до <code>index.html</code>) – вижте README.md, стъпка 4.</p>`);
+    }
+    try{ backend=await firebaseBackend(cfg); }
+    catch(e){ console.error(e); return screen(`<h1>График на отпуските</h1><div class="msg err">Не успях да заредя Firebase. Проверете интернет връзката и опитайте отново.</div><p class="hint">${esc(errText(e))}</p>`); }
+  }
+  screen(`<p class="muted">Зареждане…</p>`);
+  backend.onUser(u=>{
+    stopWatching(); resetState(); user=u;
+    if(!u) return showLogin();
+    screen(`<p class="muted">Зареждане…</p>`);
+    unsubs.push(backend.watchMe(u.email, onMe, err=>{ console.warn(err); showNoAccess(); }));
+  });
+}
+
+function showLogin(){
+  $("#hdr").hidden=true; document.body.classList.remove("ro","na");
+  $("#main").innerHTML=`<div class="card login"><h1>График на отпуските</h1><p class="muted">Влезте с вашия имейл и парола.</p>
+    <form id="lf"><label>Имейл<input type="email" name="email" autocomplete="username" required></label>
+      <label>Парола<input type="password" name="pw" autocomplete="current-password" required></label>
+      <div id="lerr"></div>
+      <button class="btn primary" type="submit">Вход</button>
+      <button class="linkbtn" type="button" id="lreset">Забравена парола?</button></form></div>`;
+  const f=$("#lf"), err=m=>$("#lerr").innerHTML=m?`<div class="msg err">${esc(m)}</div>`:"";
+  f.email.focus();
+  f.onsubmit=async ev=>{
+    ev.preventDefault(); err(""); const b=f.querySelector("button[type=submit]"); b.disabled=true; b.textContent="Влизане…";
+    try{ await backend.signIn(f.email.value.trim(), f.pw.value); }
+    catch(e){ err(errText(e)); b.disabled=false; b.textContent="Вход"; }
+  };
+  $("#lreset").onclick=async()=>{
+    const e=f.email.value.trim(); if(!e) return err("Въведете имейла си и натиснете отново „Забравена парола?“.");
+    try{ await backend.resetPassword(e); $("#lerr").innerHTML=`<div class="msg info">Ако има профил с този имейл, изпратихме линк за нова парола на ${esc(e)}.</div>`; }
+    catch(x){ err(errText(x)); }
+  };
+}
+function showNoAccess(){
+  stopWatching(); resetState();
+  screen(`<h1>Нямате достъп</h1><p>Влезли сте като <b>${esc(user?user.email:"")}</b>, но този имейл не е добавен към графика.</p>
+    <p class="hint">Помолете администратора да ви добави от „Потребители“ в приложението.</p>
+    <div class="btns"><button class="btn" id="naRetry">Опитай пак</button><button class="btn" id="naOut">Изход</button></div>`);
+  $("#naOut").onclick=()=>backend.signOut();
+  $("#naRetry").onclick=()=>location.reload();
+}
+function onWatchErr(err){ console.warn(err); if(err && err.code==="permission-denied") showNoAccess(); else toast(errText(err),true); }
+function onMe(p){
+  if(!p || !ROLE_LABEL[p.role]) return showNoAccess();
+  const first = role===null;
+  const wasAdmin = role==="admin";
+  role=p.role; myEmp=p.emp||null;
+  if(first){
+    unsubs.push(backend.watchMain(onMain, onWatchErr));
+    unsubs.push(backend.watchLeaves(onLeaves, onWatchErr));
+  }
+  if(role==="admin" && !wasAdmin){
+    let off=backend.watchUsers(l=>{ usersList=l; if(started && UI.view==="users" && !$("#dlg").open) render(); }, e=>console.warn(e));
+    unsubs.push(()=>{ if(off){ off(); off=null; } });
+  }
+  if(started) render();
+}
+function onMain(data){
+  if(!data){ mainData=null; DB=null; return showSetup(); }
+  if(started && mainData && data.rev===mainData.rev) return;
+  const external = started && mainData && data.rev>mainData.rev && data.updatedBy!==user.email;
+  mainData=data; refresh();
+  if(external) toast(`Данните са обновени от ${data.updatedBy||"друг потребител"}`);
+}
+function onLeaves(list, changes, pending){
+  leavesArr=list;
+  if(!leavesFirst && !pending){
+    const ext=changes.filter(c=>c.type!=="removed" && c.data.by && c.data.by!==user.email);
+    if(ext.length && started) toast(`Обновен график от ${ext[0].data.by}`);
+  }
+  leavesFirst=false;
+  if(mainData) refresh();
+}
+function refresh(){
+  if(!mainData || !leavesArr) return;
+  DB=normalize(clone(mainData)); DB.leaves=leavesArr.map(l=>({...l}));
+  if(!started){ started=true; startApp(); return; }
+  if($("#dlg").open){ needRender=true; setStatusLine(); } else render();
+}
+function showSetup(){
+  started=false;
+  if(!isAdmin()) return screen(`<h1>График на отпуските</h1><p class="muted">Базата още е празна. Администраторът трябва да въведе началните данни.</p>`);
+  screen(`<h1>Първоначална настройка</h1>
+    <p class="muted">Свързването с Firebase е успешно, но базата е празна. Импортирайте досегашните данни или започнете отначало.</p>
+    <div class="btns"><label class="btn primary">Импорт от otpuski-db.json / .js<input type="file" id="sImp" accept=".json,.js" hidden></label>
+      <button class="btn" id="sNew">Започни с празна база</button></div>
+    <p class="hint">Изберете файла с данните от предишната версия на приложението (<code>otpuski-db.json</code> или <code>otpuski-db.js</code>).</p>`);
+  $("#sImp").onchange=async ev=>{
+    const f=ev.target.files[0]; if(!f) return;
+    try{ const d=parseDB(await f.text()); if(await replaceAll(d,"import")) toast(`Импортирани: ${d.employees.length} служители, ${d.leaves.length} отпуска`); }
+    catch(e){ toast(errText(e),true); }
+  };
+  $("#sNew").onclick=async()=>{ if(await replaceAll(emptyDB(),"new")) toast("Създадена е нова база"); };
+}
+boot();
+</script>
+</body>
+</html>
