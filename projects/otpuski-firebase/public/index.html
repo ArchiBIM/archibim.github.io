@@ -30,6 +30,37 @@ button{cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
 body.ro .eo{display:none !important}
 body.na .ao{display:none !important}
+body.ed .ne{display:none !important}
+.leavesum{display:flex;align-items:center;gap:22px;padding:14px 18px;margin-bottom:12px;flex-wrap:wrap}
+.leavesum .ls-main{display:flex;align-items:baseline;gap:8px;padding-right:22px;border-right:1px solid var(--line)}
+.leavesum .ls-main b{font-size:34px;line-height:1;color:var(--ok)}
+.leavesum .ls-main.neg b{color:var(--danger)}
+.leavesum .ls-main span{color:var(--muted);font-size:13.5px}
+.leavesum .ls-parts{display:flex;gap:18px;flex-wrap:wrap}
+.leavesum .ls-p{display:flex;flex-direction:column;align-items:center;min-width:56px}
+.leavesum .ls-p b{font-size:18px}
+.leavesum .ls-p span{font-size:12px;color:var(--muted)}
+.leavesum .ls-p i{font-style:normal;cursor:help}
+.leavesum .ls-eq b{color:var(--accent)}
+.leavesum .ls-who{margin-left:auto;text-align:right;font-size:13px}
+.leavesum .ls-who .hint{margin-top:4px}
+fieldset.yearbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;display:grid;gap:10px;margin:0}
+fieldset.yearbox legend{font-weight:600;font-size:13px;color:var(--ink);padding:0 6px}
+.teampill{cursor:pointer;transition:box-shadow .1s}
+.teampill:hover{box-shadow:0 0 0 2px rgba(29,35,43,.25)}
+.teampill.on{box-shadow:0 0 0 2px var(--ink)}
+.teamchip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:3px 10px;font-size:13px;color:var(--muted)}
+.teamchip .pill{font-size:11.5px}
+#tip{position:fixed;left:0;top:0;z-index:120;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);
+  padding:8px 10px;font-size:12.5px;pointer-events:none;opacity:0;transition:opacity .12s;min-width:170px}
+#tip.show{opacity:1}
+#tip .tip-h{font-weight:600;color:var(--muted);font-size:12px;margin-bottom:6px}
+#tip .tip-r{display:flex;align-items:center;gap:8px;padding:2px 0;white-space:nowrap}
+#tip .tip-r .pill{min-width:62px;text-align:center;font-size:11px}
+#tip .tip-r .muted{margin-left:auto;padding-left:12px}
+table.grid tfoot td[data-off]{cursor:default}
+table.grid tfoot td[data-off]:hover{background:#dde8f3;color:var(--ink)}
+.brand .who{margin-top:2px}
 tr.mine td.c-name{font-weight:700;color:var(--accent)}
 @media (max-width:1520px){ .status span{display:none} .status{cursor:help} }
 .role{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#eef1f5}
@@ -70,7 +101,48 @@ main{padding:16px 18px 40px}
 .hint{font-size:12.5px;color:var(--muted)}
 
 /* Grids */
-.gridwrap{overflow:auto;max-height:calc(100vh - 190px)}
+/* таблицата е на цяла височина; хоризонталният плъзгач е отделен, винаги видим и залепен за долния край на екрана */
+.gridwrap{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.gridwrap::-webkit-scrollbar{display:none}
+.hscroll{position:sticky;bottom:0;z-index:15;padding:6px 0 8px;margin-top:0;background:var(--bg)}
+.hs-track{position:relative;height:14px;border-radius:7px;background:#dde2e8;cursor:pointer}
+.hs-thumb{position:absolute;top:2px;left:0;height:10px;border-radius:5px;background:#8d98a5;cursor:grab;touch-action:none;transition:background .15s}
+.hs-thumb:hover{background:#6c7885}
+.hs-thumb.drag{background:#4f5b68;cursor:grabbing}
+.tb3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:12px}
+.tb-l{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.tb-r{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.pnav{display:flex;align-items:center;gap:10px}
+.pnav h2{margin:0;font-size:19px;min-width:180px;text-align:center;white-space:nowrap}
+.pnav h2.golink{cursor:pointer;border-radius:6px;padding:2px 8px}
+.pnav h2.golink:hover{color:var(--accent);background:#e9f1f8}
+table.grid thead th.mo{cursor:pointer}
+table.grid thead th.mo:hover{text-decoration:underline}
+table.grid thead th.s-win{background:#DCEBFA;color:#1F4E79}
+table.grid thead th.s-spr{background:#DFF2DF;color:#2E6B30}
+table.grid thead th.s-sum{background:#FFF3C4;color:#7A5A00}
+table.grid thead th.s-aut{background:#FCE2CC;color:#8A4210}
+table.grid.mv th.mh.s-win span,table.grid.mv th.mh.s-spr span,table.grid.mv th.mh.s-sum span,table.grid.mv th.mh.s-aut span{color:inherit}
+table.grid.one thead tr:nth-child(1) th{height:40px}
+/* лентата с дни */
+table.grid.mv thead tr:nth-child(2) th{height:34px}
+table.grid.mv th.mh{text-align:left;cursor:pointer;border-left:2px solid #c3cad3;padding:0}
+table.grid.mv th.mh span{position:sticky;left:347px;display:inline-block;padding:0 10px;font-weight:700;color:#3b4450}
+table.grid.mv th.mh:hover span{color:var(--accent);text-decoration:underline}
+table.grid.mv .mstart{border-left:2px solid #c3cad3}
+table.grid.mv .ystart{border-left:3px solid #D64541 !important}   /* граница между годините */
+table.grid .c-rest{position:sticky;right:0;z-index:2;min-width:70px;width:70px;text-align:center;font-weight:600;border-left:2px solid var(--line);background:#fff}
+table.grid thead .c-rest{z-index:5;background:#f8f9fb}
+table.grid tfoot .c-rest{z-index:4;background:#f8f9fb}
+table.grid tr.mine td.c-rest{background:#e6f0f9}
+/* текущият месец в изгледа „Година“ */
+/* текущият месец: само подчертаване под името – като текущия ден в „Месец“ */
+table.grid thead th.mo.cm{box-shadow:inset 0 -3px 0 var(--today)}
+/* редът на влезлия служител */
+table.grid tr.mine td{background:#e6f0f9}
+table.grid tr.mine td.we{background:#d9e2ec}
+table.grid tr.mine td.hd{background:#f3d8d4}
+table.grid tr.mine td.c-name{box-shadow:inset 4px 0 0 var(--accent)}
 .emplink{cursor:pointer;color:inherit;text-decoration:none}
 .emplink:hover{color:var(--accent);text-decoration:underline}
 #userName.emplink{color:var(--accent);font-weight:600}
@@ -78,13 +150,13 @@ table.grid{border-collapse:separate;border-spacing:0;font-size:12.5px}
 table.grid th,table.grid td{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:0;height:28px;text-align:center;background:#fff}
 table.grid thead th{position:sticky;z-index:3;background:#f8f9fb;font-weight:600;color:#3b4450}
 table.grid thead tr:nth-child(1) th{top:0;height:26px}
-table.grid thead tr:nth-child(2) th{top:26px;height:34px}
+table.grid thead tr:nth-child(2) th{top:26px;height:34px}   /* еднаква височина в „Година“ и „Месец“ */
 table.grid .sk{position:sticky;z-index:2;text-align:left;padding:0 8px;white-space:nowrap}
 table.grid thead .sk{z-index:5}
 table.grid .c-no{left:0;width:34px;min-width:34px;text-align:center;color:var(--muted)}
-table.grid .c-name{left:34px;width:190px;min-width:190px;max-width:190px;overflow:hidden;text-overflow:ellipsis}
-table.grid .c-pos{left:224px;width:78px;min-width:78px;max-width:78px}
-table.grid .c-sum{left:302px;width:52px;min-width:52px;text-align:center;font-weight:600;border-right:2px solid var(--line)}
+table.grid .c-name{left:0;width:190px;min-width:190px;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+table.grid .c-pos{left:190px;width:78px;min-width:78px;max-width:78px;text-align:center !important;padding:0 4px !important}
+table.grid .c-sum{left:268px;width:52px;min-width:52px;text-align:center;font-weight:600;border-right:2px solid var(--line)}
 table.grid td.c-pos span{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;font-weight:600}
 table.grid .wk{min-width:27px;width:27px;font-size:11.5px}
 table.grid thead .wk{font-weight:500;line-height:1.1}
@@ -173,11 +245,12 @@ dialog::backdrop{background:rgba(20,26,34,.35)}
 @media print{
   @page{size:A4 landscape;margin:7mm}
   body{background:#fff;font-size:10px}
-  header,.toolbar,.no-print,#toast{display:none !important}
+  header,.toolbar,.tb3,.no-print,#toast,#tip{display:none !important}
   main{padding:0}
   .card{border:0}
   .print-only{display:block}
   .gridwrap{overflow:visible;max-height:none}
+  .hscroll{display:none !important}
   table.grid{font-size:8px;width:100%}
   table.grid th,table.grid td{height:15px;border:0.5px solid #bbb !important;position:static !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   table.grid thead tr:nth-child(2) th{height:20px}
@@ -196,24 +269,18 @@ dialog::backdrop{background:rgba(20,26,34,.35)}
 
 <header id="hdr" hidden>
   <div class="bar">
-    <div class="brand"><b>График на отпуските</b><span><span id="hdrCompany"></span> · <span id="userName"></span> · <button class="linkbtn" id="btnOut" title="Изход от профила" style="font-size:12px">Изход</button></span></div>
+    <div class="brand"><b>График на отпуските</b><span id="hdrCompany"></span><span class="who"><span id="userName"></span> · <button class="linkbtn" id="btnOut" title="Изход от профила" style="font-size:12px">Изход</button></span></div>
     <nav id="tabs">
       <button data-v="year">Година</button>
       <button data-v="month">Месец</button>
-      <button data-v="list">Отпуски</button>
-      <button data-v="emps">Служители</button>
-      <button data-v="settings">Настройки</button>
+      <button data-v="list" class="ne">Отпуски</button>
+      <button data-v="emps" class="ne">Служители</button>
+      <button data-v="settings" class="ne">Настройки</button>
       <button data-v="users" class="ao">Потребители</button>
     </nav>
-    <div class="yearsw">
-      <button class="btn icon" id="yPrev" title="Предишна година">‹</button>
-      <b id="yLbl"></b>
-      <button class="btn icon" id="yNext" title="Следваща година">›</button>
-    </div>
     <div class="spacer"></div>
-    <div class="status" id="status"><i class="dot"></i><span id="statusTxt"></span></div>
-    <button class="btn" id="btnPrint" title="Печат на текущия изглед">Печат</button>
     <button class="btn primary eo" id="btnAdd">+ Нов отпуск</button>
+    <button class="btn" id="btnPrint" title="Печат на текущия изглед">Печат</button>
   </div>
 </header>
 
@@ -288,7 +355,7 @@ function bgHolidays(y){
    ========================================================= */
 let DB = null;                 // текущите данни (с приложени незаписани промени)
 let writing = Promise.resolve();
-const UI = { view:"year", year:new Date().getFullYear(), month:new Date().getMonth(), filterEmp:"", q:"" };
+const UI = { view:"year", year:new Date().getFullYear(), month:new Date().getMonth(), filterEmp:"", q:"", team:"" };
 
 function emptyDB(){
   return { app:"otpuski", schema:1, rev:0, updatedAt:null,
@@ -320,6 +387,27 @@ const emp = id => DB.employees.find(e=>e.id===id);
 const posColor = name => (DB.positions.find(p=>p.name===name)||{}).color || "#ccc";
 function leavesInYear(y){ const a=`${y}-01-01`, b=`${y}-12-31`; return DB.leaves.filter(l=>l.start<=b && l.end>=a); }
 function usedDays(empId,y){ return leavesInYear(y).filter(l=>l.emp===empId).reduce((s,l)=>s+workDays(l.start,l.end,y),0); }
+/* Полагаеми за година, ръчно добавени дни и прехвърляне на неизползваните дни */
+const carryCfg = () => Object.assign({on:false, startYear:new Date().getFullYear()}, DB.settings.carry||{});
+const yearRec  = (e,y) => (e.years && e.years[y]) || {};
+function yearAllow(e,y){ const v=yearRec(e,y).allow; return (v===undefined||v===null||v==="") ? (e.allowance??DB.settings.defaultAllowance) : +v; }
+const yearExtra = (e,y) => +(yearRec(e,y).extra||0);
+let _bal={db:null,map:new Map()};
+function balance(e,y){
+  y=+y; if(_bal.db!==DB) _bal={db:DB,map:new Map()};
+  const k=e.id+":"+y; if(_bal.map.has(k)) return _bal.map.get(k);
+  const c=carryCfg(), start=+c.startYear;
+  let carried=0;
+  if(c.on && y===start) carried=+(e.opening||0);              // пренесени отпреди началната година
+  else if(c.on && y>start) carried=balance(e,y-1).rest;        // остатъкът от предходната година (може и да е минус)
+  const allow=yearAllow(e,y), extra=yearExtra(e,y), used=usedDays(e.id,String(y));
+  const available=allow+extra+carried;
+  const r={allow, extra, carried, available, used, rest:available-used, note:yearRec(e,y).note||""};
+  _bal.map.set(k,r); return r;
+}
+function balanceTip(b,y){
+  return `${y}: полагаеми ${b.allow}${b.extra?` · ръчно ${b.extra>0?"+":""}${b.extra}`:""}${carryCfg().on?` · прехвърлени ${b.carried}`:""} = ${b.available} · използвани ${b.used} · остават ${b.rest}${b.note?`\n${b.note}`:""}`;
+}
 function sortedEmployees(){
   const order=DB.positions.map(p=>p.name);
   return [...DB.employees].sort((a,b)=>(a.order??0)-(b.order??0) || order.indexOf(a.position)-order.indexOf(b.position) || a.name.localeCompare(b.name,"bg"));
@@ -496,8 +584,8 @@ async function replaceAll(data, label){
    ========================================================= */
 let toastT;
 function toast(msg,err){ const t=$("#toast"); t.textContent=msg; t.className="show"+(err?" err":""); clearTimeout(toastT); toastT=setTimeout(()=>t.className="",err?6000:3000); }
-function setStatus(cls,txt){ const s=$("#status"); s.className="status "+cls; $("#statusTxt").textContent=txt; s.title=txt; }
-function applyRoleClasses(){ document.body.classList.toggle("ro", !canWriteLeaves()); document.body.classList.toggle("na", !isAdmin()); }
+function setStatus(cls,txt){ const s=$("#status"); if(!s) return; s.className="status "+cls; $("#statusTxt").textContent=txt; s.title=txt; }
+function applyRoleClasses(){ document.body.classList.toggle("ro", !canWriteLeaves()); document.body.classList.toggle("na", !isAdmin()); document.body.classList.toggle("ed", role==="editor"); }
 function lastChange(){
   let at=DB.updatedAt||"", by=DB.updatedBy||"";
   for(const l of DB.leaves) if((l.at||"")>at){ at=l.at; by=l.by||""; }
@@ -515,32 +603,150 @@ function setStatusLine(){
 function startApp(){
   $("#hdr").hidden=false;
   applyRoleClasses();
-  const ys=leavesInYear(UI.year).length;
-  if(!ys && DB.leaves.length){ // ако текущата година е празна – покажи последната с данни
-    const last=DB.leaves.map(l=>+l.start.slice(0,4)).sort().pop(); if(last && last<UI.year) { UI.year=last; UI.month=0; }
-  }
+  const t=new Date(); UI.year=t.getFullYear(); UI.month=t.getMonth();   // винаги текущата година и месец
   render();
 }
 function setView(v){ UI.view=v; render(); window.scrollTo(0,0); }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-$("#yPrev").onclick=()=>{ UI.year--; render(); };
-$("#yNext").onclick=()=>{ UI.year++; render(); };
-$("#btnAdd").onclick=()=>leaveDialog(null, role==="editor"?{emp:myEmp}:{});
+/* Запомня хоризонталната позиция, за да не скача таблицата при обновяване */
+const scrollMem=new Map();   // изглед → позиция
+function restoreOrCenter(g, key, centerEl){
+  g.dataset.key=key;
+  if(scrollMem.has(key)){ g.scrollLeft=scrollMem.get(key); return; }
+  if(centerEl){
+    const first=g.querySelector("tbody td.wk, tbody td.d, thead th.wk, thead th.d");
+    const stickyW=first ? first.offsetLeft : 0;
+    const target=centerEl.offsetLeft + centerEl.offsetWidth/2 - (stickyW + (g.clientWidth-stickyW)/2);
+    g.scrollLeft=Math.max(0, Math.min(g.scrollWidth-g.clientWidth, target));
+  } else g.scrollLeft=0;
+  scrollMem.set(key, g.scrollLeft);
+}
+/* Отделен хоризонтален плъзгач под таблиците Година / Месец (синхронизиран с таблицата) */
+function attachHScroll(){
+  document.querySelectorAll(".gridwrap").forEach(g=>{
+    let hs=g.nextElementSibling;
+    if(!hs || !hs.classList.contains("hscroll")){
+      hs=document.createElement("div"); hs.className="hscroll";
+      hs.innerHTML='<div class="hs-track" title="Плъзнете или кликнете, за да превъртите"><div class="hs-thumb"></div></div>';
+      g.after(hs);
+    }
+    const track=hs.firstChild, thumb=track.firstChild;
+    const geom=()=>{ const max=g.scrollWidth-g.clientWidth, tw=track.clientWidth, w=Math.max(48, Math.round(tw*g.clientWidth/Math.max(1,g.scrollWidth))); return {max,tw,w}; };
+    const update=()=>{
+      const {max,tw,w}=geom();
+      hs.style.visibility = max>1 ? "" : "hidden";      // мястото се пази – таблицата не мърда при смяна на изгледа
+      thumb.style.width=w+"px";
+      thumb.style.transform=`translateX(${max>0 ? Math.round(g.scrollLeft/max*(tw-w)) : 0}px)`;
+    };
+    // плъзгане на дръжката
+    thumb.onpointerdown=ev=>{
+      ev.preventDefault(); ev.stopPropagation();
+      thumb.setPointerCapture(ev.pointerId); thumb.classList.add("drag");
+      const sx=ev.clientX, sl=g.scrollLeft, {max,tw,w}=geom(), k=max/Math.max(1,tw-w);
+      thumb.onpointermove=e=>{ g.scrollLeft=sl+(e.clientX-sx)*k; };
+      thumb.onpointerup=thumb.onpointercancel=()=>{ thumb.onpointermove=null; thumb.classList.remove("drag"); };
+    };
+    // клик върху пътечката – отива там
+    track.onpointerdown=ev=>{
+      if(ev.target!==track) return;
+      const r=track.getBoundingClientRect(), {max,tw,w}=geom();
+      g.scrollLeft=Math.max(0, Math.min(max, (ev.clientX-r.left-w/2)/Math.max(1,tw-w)*max));
+    };
+    g.onscroll=()=>{ if(g.dataset.key) scrollMem.set(g.dataset.key, g.scrollLeft); update(); if(g._onscroll) g._onscroll(); };
+    hs._update=update; update();
+  });
+}
+addEventListener("resize",()=>document.querySelectorAll(".hscroll").forEach(h=>h._update && h._update()));
+
+/* стрелките ‹ › в заглавието: в „Месец“ сменят месеца, другаде – годината */
+function step(d){
+  if(UI.view==="month") return monthGo(UI.year, UI.month+d);
+  UI.year+=d; render();
+}
+/* плавно превъртане (колелце, стрелки) */
+function smoothScrollTo(g, x){
+  g._target=Math.max(0, Math.min(g.scrollWidth-g.clientWidth, x));
+  if(g._anim) return; g._anim=true;
+  const tick=()=>{
+    if(!g.isConnected){ g._anim=false; return; }
+    const cur=g.scrollLeft, d=g._target-cur;
+    if(Math.abs(d)<1){ g.scrollLeft=g._target; g._anim=false; return; }
+    g.scrollLeft=cur+Math.sign(d)*Math.max(1, Math.abs(d)*0.22);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function smoothScrollBy(g, dx){ smoothScrollTo(g, (g._anim ? g._target : g.scrollLeft) + dx); }
+function bar3(left, label, right){
+  return `<div class="tb3"><div class="tb-l">${left||""}</div>
+    <div class="pnav"><button class="btn icon" id="pPrev" title="Назад">‹</button><h2>${label}</h2><button class="btn icon" id="pNext" title="Напред">›</button></div>
+    <div class="tb-r">${right||""}</div></div>`;
+}
+$("#btnAdd").onclick=()=>leaveDialog(null, {emp: myEmp || UI.filterEmp || ""});   // по подразбиране – влезлият потребител
 $("#btnPrint").onclick=()=>window.print();
+addEventListener("beforeprint",()=>{ if(UI.view==="month"){ MV.print=true; render(); } });
+addEventListener("afterprint",()=>{ if(MV.print){ MV.print=false; render(); } });
 /* Колелцето на мишката превърта таблиците (Година / Месец) хоризонтално.
    В края на таблицата превъртането продължава нормално надолу/нагоре. */
 document.addEventListener("wheel", ev=>{
-  const g=ev.target.closest && ev.target.closest(".gridwrap");
+  const hsEl=ev.target.closest && ev.target.closest(".hscroll");
+  const g=(ev.target.closest && ev.target.closest(".gridwrap")) || (hsEl && hsEl.previousElementSibling);
   if(!g || ev.ctrlKey || ev.shiftKey) return;
   if(Math.abs(ev.deltaX) >= Math.abs(ev.deltaY)) return;          // тъчпад – вече е хоризонтално
   const max=g.scrollWidth-g.clientWidth; if(max<=1) return;        // таблицата се събира – нищо за превъртане
   const dy=ev.deltaY*(ev.deltaMode===1?40:ev.deltaMode===2?g.clientWidth:1);
-  if((dy<0 && g.scrollLeft<=0) || (dy>0 && g.scrollLeft>=max-1)) return;
+  const pos=g._anim?g._target:g.scrollLeft;
+  if((dy<0 && pos<=0) || (dy>0 && pos>=max-1)) return;
   ev.preventDefault();
-  g.scrollLeft=Math.max(0,Math.min(max,g.scrollLeft+dy));
+  smoothScrollBy(g, dy);
 },{passive:false});
+/* Картичка при посочване на число в реда „Отсъстващи“: кой отсъства (с екипа) */
+const tip=document.createElement("div"); tip.id="tip"; document.body.appendChild(tip);
+document.addEventListener("mouseover", ev=>{
+  const td=ev.target.closest && ev.target.closest("tfoot td[data-off]");
+  if(!td){ tip.classList.remove("show"); return; }
+  const order=DB.positions.map(p=>p.name);
+  const items=td.dataset.off.split(",").map(x=>{ const [id,n]=x.split(":"); return {e:emp(id), n:n?+n:0}; }).filter(x=>x.e)
+    .sort((a,b)=>order.indexOf(a.e.position)-order.indexOf(b.e.position) || a.e.name.localeCompare(b.e.name,"bg"));
+  tip.innerHTML=`<div class="tip-h">${esc(td.dataset.head||"")}</div>`+items.map(({e,n})=>{ const col=posColor(e.position);
+    return `<div class="tip-r"><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span><span>${esc(e.name)}</span>${n?`<span class="muted">${dni(n)}</span>`:""}</div>`; }).join("");
+  tip.classList.add("show");
+  const r=td.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+  let x=r.left+r.width/2-tw/2; x=Math.max(8, Math.min(innerWidth-tw-8, x));
+  let y=r.top-th-8; if(y<8) y=r.bottom+8;
+  tip.style.left=x+"px"; tip.style.top=y+"px";
+});
+addEventListener("scroll", ()=>tip.classList.remove("show"), true);
+
+/* Филтър по екип (само администратор): клик върху етикета на екипа */
+function gridEmployees(y){
+  const list=employeesForYear(y);
+  return (isAdmin() && UI.team) ? list.filter(e=>e.position===UI.team) : list;
+}
+function teamPill(pos){
+  const col=posColor(pos), st=`background:${col};color:${textColor(col)}`;
+  if(!isAdmin()) return `<span style="${st}">${esc(pos)}</span>`;
+  const on=UI.team===pos;
+  return `<span class="teampill ${on?"on":""}" data-team="${esc(pos)}" style="${st}" title="${on?"Покажи всички":"Покажи само екип "+esc(pos)}">${esc(pos)}</span>`;
+}
+function teamChip(){
+  if(!isAdmin() || !UI.team) return "";
+  const col=posColor(UI.team);
+  return `<span class="teamchip">Екип: <span class="pill" style="background:${col};color:${textColor(col)}">${esc(UI.team)}</span><button class="linkbtn" data-team-clear title="Покажи всички">✕ всички</button></span>`;
+}
+document.addEventListener("click", ev=>{
+  const t=ev.target.closest && ev.target.closest("[data-team],[data-team-clear]"); if(!t || !isAdmin()) return;
+  ev.preventDefault(); ev.stopPropagation();
+  UI.team = t.hasAttribute("data-team-clear") || UI.team===t.dataset.team ? "" : t.dataset.team;
+  render();
+});
+
 /* Клик върху име → списък с отпуските на този служител */
-function showLeavesOf(empId){ if(!empId||!emp(empId)) return; UI.filterEmp=empId; UI.q=""; setView("list"); }
+function nameLink(id, label, tag="span"){
+  if(role==="editor" && id!==myEmp) return `<${tag}>${esc(label)}</${tag}>`;
+  return `<${tag} class="emplink" data-showemp="${id}" title="Покажи отпуските на ${esc(label)}">${esc(label)}</${tag}>`;
+}
+function showLeavesOf(empId){ if(!empId||!emp(empId)) return; if(role==="editor" && empId!==myEmp) return; UI.filterEmp=empId; UI.q=""; setView("list"); }
 document.addEventListener("click", ev=>{
   const a=ev.target.closest && ev.target.closest("[data-showemp]"); if(!a) return;
   ev.preventDefault(); ev.stopPropagation(); showLeavesOf(a.dataset.showemp);
@@ -560,12 +766,22 @@ function render(){
   updateUserBox();
   applyRoleClasses();
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===UI.view));
-  $("#yLbl").textContent=UI.year;
   $("#hdrCompany").textContent=DB.settings.company||"";
   setStatusLine();
   const m=$("#main");
   if(UI.view==="users" && !isAdmin()) UI.view="year";
+  if(role==="editor"){            // редакторът вижда само Година / Месец и списък със своите отпуски
+    if(UI.view==="emps" || UI.view==="settings") UI.view="year";
+    if(UI.view==="list"){ if(myEmp){ UI.filterEmp=myEmp; UI.q=""; } else UI.view="year"; }
+  }
   ({year:renderYear,month:renderMonth,list:renderList,emps:renderEmps,settings:renderSettings,users:renderUsers})[UI.view](m);
+  const pp=$("#pPrev"), pn=$("#pNext"); if(pp){ pp.onclick=()=>step(-1); pn.onclick=()=>step(1); }
+  const ph=document.querySelector(".pnav h2");
+  if(ph && UI.view==="month"){            // клик върху „Декември 2026“ → годишният изглед, центриран на този месец
+    ph.classList.add("golink"); ph.title="Към годишния изглед";
+    ph.onclick=()=>{ scrollMem.delete("year:"+UI.year); UI.yearFocus=UI.month; setView("year"); };
+  }
+  attachHScroll();
 }
 function legendHTML(){
   return `<div class="legend">${DB.positions.map(p=>`<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join("")}
@@ -583,6 +799,10 @@ function printFoot(){
 /* =========================================================
    Изглед: ГОДИНА (по седмици, като в Excel)
    ========================================================= */
+/* сезонни цветове за имената на месеците: зима, пролет, лято, есен */
+const SEASON=[["s-win","#DCEBFA","#1F4E79"],["s-spr","#DFF2DF","#2E6B30"],["s-sum","#FFF3C4","#7A5A00"],["s-aut","#FCE2CC","#8A4210"]];
+const seasonOf = m => SEASON[[0,0,1,1,1,2,2,2,3,3,3,0][m]];
+function isoWeek(mon){ const thu=add(mon,3); return Math.floor(Math.round((P(thu)-P(thu.slice(0,4)+"-01-01"))/DAY)/7)+1; }
 function weeksOfYear(y){
   const jan1=`${y}-01-01`, dec31=`${y}-12-31`;
   let mon=add(jan1, -((dow(jan1)+6)%7));
@@ -597,105 +817,192 @@ function weeksOfYear(y){
   return out;
 }
 function renderYear(m){
-  const y=String(UI.year), weeks=weeksOfYear(y), emps=employeesForYear(y), lv=leavesInYear(y);
+  const y=String(UI.year), weeks=weeksOfYear(y), emps=gridEmployees(y), lv=leavesInYear(y);
   // карта emp -> set от дни отпуск
   const offDays=new Map();
   for(const l of lv){ const s=offDays.get(l.emp)||new Set(); for(const d of range(l.start,l.end)) if(d.startsWith(y+"-") && isWork(d)) s.add(d); offDays.set(l.emp,s); }
   // месечни заглавия
   const spans=[]; weeks.forEach((w,i)=>{ if(!spans.length||spans.at(-1).m!==w.month) spans.push({m:w.month,n:1,i}); else spans.at(-1).n++; });
   const firstIdx=new Set(spans.map(s=>s.i));
+  const now=new Date(), curM = (+y===now.getFullYear()) ? now.getMonth() : -1;   // текущ месец (само в текущата година)
+  const cmIdx=weeks.map((w,i)=>w.month===curM?i:-1).filter(i=>i>=0), cmF=cmIdx[0], cmLst=cmIdx.at(-1);
+  const cm = i => weeks[i].month===curM ? `cm${i===cmF?" cmL":""}${i===cmLst?" cmR":""}` : "";
   let h=`${printHead("Г Р А Ф И К<br>за използване на годишния платен отпуск от работещите във фирмата")}
-  <div class="toolbar"><h2>Година ${y}</h2><span class="hint">Числото в клетката = работни дни отпуск през седмицата. Кликнете клетка, за да отворите месеца.</span><div class="spacer"></div>${legendHTML()}</div>
-  <div class="card gridwrap"><table class="grid"><thead><tr>
-    <th class="sk c-no" rowspan="2">№</th><th class="sk c-name" rowspan="2">Име на служителя</th><th class="sk c-pos" rowspan="2">Длъжност</th><th class="sk c-sum" rowspan="2">Общо<br>дни</th>
-    ${spans.map(s=>`<th class="mo" colspan="${s.n}">${MONTHS[s.m]}</th>`).join("")}
-    <th class="c-extra" rowspan="2" style="min-width:64px">Полаг.</th><th class="c-extra" rowspan="2" style="min-width:64px">Остатък</th></tr><tr>
-    ${weeks.map((w,i)=>`<th class="wk ${w.hol.length?"hol":""} ${firstIdx.has(i)?"first-in-month":""}" title="${bgShort(w.mon)}–${bgShort(add(w.mon,4))}${w.hol.length?"\nПразник: "+w.hol.map(bgShort).join(", "):""}">${+w.mon.slice(8)}<small>${w.hol.length?w.work+"д":i+1}</small></th>`).join("")}
+  ${bar3(teamChip(), y, "")}
+  <div class="card gridwrap"><table class="grid" style="--cmc:${curM>=0?seasonOf(curM)[2]:"transparent"}"><thead><tr>
+    <th class="sk c-name" rowspan="2">Име на служител</th><th class="sk c-pos" rowspan="2">Длъжност</th><th class="sk c-sum" rowspan="2">Общо<br>дни</th>
+    ${spans.map(s=>`<th class="mo ${seasonOf(s.m)[0]} ${s.m===curM?"cm":""}" colspan="${s.n}" data-mo="${s.m}" title="Отвори ${MONTHS[s.m]}">${MONTHS[s.m]}</th>`).join("")}
+    <th class="c-extra" rowspan="2" style="min-width:64px">Полаг.</th>${carryCfg().on?`<th class="c-extra" rowspan="2" style="min-width:64px">Прехв.</th>`:""}<th class="c-extra" rowspan="2" style="min-width:64px">Остатък</th></tr><tr>
+    ${weeks.map((w,i)=>`<th class="wk ${w.hol.length?"hol":""} ${firstIdx.has(i)?"first-in-month":""} ${cm(i)}" title="Седмица ${isoWeek(w.mon)}: ${bgShort(w.mon)}–${bgShort(add(w.mon,4))}${w.hol.length?"\nПразник: "+w.hol.map(bgShort).join(", "):""}">${isoWeek(w.mon)}</th>`).join("")}
   </tr></thead><tbody>`;
-  const offCount=weeks.map(()=>new Set());
+  const offCount=weeks.map(()=>new Set()), offWho=weeks.map(()=>[]);
   emps.forEach((e,idx)=>{
     const s=offDays.get(e.id)||new Set(), col=posColor(e.position);
-    const total=s.size, allow=e.allowance??DB.settings.defaultAllowance, rest=allow-total;
-    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name"><span class="emplink" data-showemp="${e.id}" title="Покажи отпуските на ${esc(e.name)}">${esc(e.name)}</span></td>
-      <td class="sk c-pos"><span style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td><td class="sk c-sum">${total||""}</td>`;
+    const total=s.size, bl=balance(e,y), tipB=esc(balanceTip(bl,y));
+    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-name">${nameLink(e.id,e.name)}</td>
+      <td class="sk c-pos">${teamPill(e.position)}</td><td class="sk c-sum">${total||""}</td>`;
     weeks.forEach((w,i)=>{
       const days=w.days.filter(d=>s.has(d));
-      if(days.length) offCount[i].add(e.id);
-      h+=`<td class="wk ${days.length?"has":""} ${firstIdx.has(i)?"first-in-month":""}" data-m="${w.month}" ${days.length?`style="background:${col};color:${textColor(col)}" title="${esc(e.name)}: ${days.map(bgShort).join(", ")}"`:""}>${days.length||""}</td>`;
+      if(days.length){ offCount[i].add(e.id); offWho[i].push(e.id+":"+days.length); }
+      h+=`<td class="wk ${days.length?"has":""} ${firstIdx.has(i)?"first-in-month":""} ${cm(i)}" data-m="${w.month}" ${days.length?`style="background:${col};color:${textColor(col)}" title="${esc(e.name)}: ${days.map(bgShort).join(", ")}"`:""}>${days.length||""}</td>`;
     });
-    h+=`<td class="c-extra">${allow}</td><td class="c-extra ${rest<0?"neg":""}">${rest}</td></tr>`;
+    h+=`<td class="c-extra" title="${tipB}">${bl.allow+bl.extra}${bl.extra?"*":""}</td>${carryCfg().on?`<td class="c-extra" title="${tipB}">${bl.carried}</td>`:""}<td class="c-extra ${bl.rest<0?"neg":""}" title="${tipB}">${bl.rest}</td></tr>`;
   });
-  if(!emps.length) h+=`<tr><td colspan="${weeks.length+6}" style="padding:24px" class="muted">Няма служители. Добавете ги от „Служители“.</td></tr>`;
-  h+=`</tbody><tfoot><tr><td class="sk c-no"></td><td class="sk c-name">Отсъстващи (бр. хора)</td><td class="sk c-pos"></td><td class="sk c-sum"></td>
-    ${offCount.map((s,i)=>`<td class="wk ${firstIdx.has(i)?"first-in-month":""}">${s.size||""}</td>`).join("")}<td class="c-extra"></td><td class="c-extra"></td></tr></tfoot></table></div>${printFoot()}`;
+  if(!emps.length) h+=`<tr><td colspan="${weeks.length+5+(carryCfg().on?1:0)}" style="padding:24px" class="muted">Няма служители. Добавете ги от „Служители“.</td></tr>`;
+  h+=`</tbody><tfoot><tr><td class="sk c-name">Отсъстващи</td><td class="sk c-pos"></td><td class="sk c-sum"></td>
+    ${offCount.map((s,i)=>`<td class="wk ${firstIdx.has(i)?"first-in-month":""} ${cm(i)}" ${s.size?`data-off="${offWho[i].join(",")}" data-head="Седмица ${isoWeek(weeks[i].mon)} · ${bgShort(weeks[i].mon)}–${bgShort(add(weeks[i].mon,4))}"`:""}>${s.size||""}</td>`).join("")}<td class="c-extra"></td>${carryCfg().on?`<td class="c-extra"></td>`:""}<td class="c-extra"></td></tr></tfoot></table></div>${printFoot()}`;
   m.innerHTML=h;
-  m.querySelectorAll("td.wk[data-m]").forEach(td=>td.onclick=()=>{ UI.month=+td.dataset.m; setView("month"); });
+  m.querySelectorAll("td.wk[data-m]").forEach(td=>td.onclick=()=>{ UI.month=+td.dataset.m; MV.anchorYM=null; setView("month"); });
+  m.querySelectorAll("th.mo[data-mo]").forEach(th=>th.onclick=()=>{ UI.month=+th.dataset.mo; MV.anchorYM=null; setView("month"); });
+  const focus = UI.yearFocus!=null ? m.querySelector(`th.mo[data-mo="${UI.yearFocus}"]`) : m.querySelector("th.mo.cm");
+  UI.yearFocus=null;
+  restoreOrCenter(m.querySelector(".gridwrap"), "year:"+y, focus);
 }
 
 /* =========================================================
    Изглед: МЕСЕЦ (по дни) – маркирайте дни с мишката, за да добавите отпуск
    ========================================================= */
+/* Непрекъсната лента от дни (3 години около показвания месец) – плавно превъртане между месеци и години */
+const MV={win:null, anchor:null, anchorYM:null, lastYM:null, days:[], dayX:[], stickyW:0, restW:0, counts:{}, rests:{}, print:false, dragging:false};
+const ymKey=(y,m)=>`${y}-${String(m+1).padStart(2,"0")}`;
+function monthEmployees(first,last){
+  const used=new Set(DB.leaves.filter(l=>l.start<=last && l.end>=first).map(l=>l.emp));
+  let list=sortedEmployees().filter(e=>e.active!==false || used.has(e.id));
+  if(isAdmin() && UI.team) list=list.filter(e=>e.position===UI.team);
+  return list;
+}
 function renderMonth(m){
-  const y=String(UI.year), mo=UI.month, mm=String(mo+1).padStart(2,"0");
-  const first=`${y}-${mm}-01`, last=F(new Date(Date.UTC(+y,mo+1,0)));
-  const days=range(first,last), today=todayISO(), emps=employeesForYear(y);
+  const wantYM=ymKey(UI.year,UI.month), jump = MV.anchorYM!==wantYM;
+  let first,last;
+  if(MV.print){ first=`${wantYM}-01`; last=F(new Date(Date.UTC(UI.year,UI.month+1,0))); }
+  else{
+    if(MV.win===null || jump || Math.abs(UI.year-MV.win)>1) MV.win=UI.year;
+    first=`${MV.win-1}-01-01`; last=`${MV.win+1}-12-31`;
+  }
+  const days=range(first,last), today=todayISO(), emps=monthEmployees(first,last);
   const lv=DB.leaves.filter(l=>l.start<=last && l.end>=first);
-  let h=`${printHead(`График на отпуските – ${MONTHS[mo]} ${y}`)}
-  <div class="toolbar">
-    <button class="btn icon" id="mPrev">‹</button><h2 style="min-width:150px;text-align:center;margin:0">${MONTHS[mo]} ${y}</h2><button class="btn icon" id="mNext">›</button>
-    <span class="hint eo">${role==="editor"?"Маркирайте дни на вашия ред (натиснете и плъзнете) за нов отпуск · кликнете ваш отпуск за редакция":"Маркирайте дни с мишката (натиснете и плъзнете) за нов отпуск · кликнете цветна клетка за редакция"}</span>
-    <div class="spacer"></div>${legendHTML()}</div>
-  <div class="card gridwrap"><table class="grid" id="mgrid"><thead><tr>
-    <th class="sk c-no" rowspan="2">№</th><th class="sk c-name" rowspan="2">Име на служителя</th><th class="sk c-pos" rowspan="2">Длъжност</th><th class="sk c-sum" rowspan="2">Дни<br>месец</th>
-    <th colspan="${days.length}">${MONTHS[mo]}</th><th class="c-extra" rowspan="2" style="min-width:70px">Остатък<br>${y}</th></tr><tr>
-    ${days.map(d=>`<th class="d ${isWeekend(d)?"we":""} ${isHoliday(d)?"hd":""} ${d===today?"td":""}" title="${bg(d)}${isHoliday(d)?" – празник":""}">${+d.slice(8)}<small>${WD[dow(d)]}</small></th>`).join("")}
+  // кой отпуск покрива кой ден + дни по месеци + остатък по години
+  const byEmp=new Map(emps.map(e=>[e.id,new Map()])), counts={}, rests={};
+  for(const l of lv){
+    const mp=byEmp.get(l.emp); if(!mp) continue;
+    for(let d=(l.start>first?l.start:first), stop=(l.end<last?l.end:last); d<=stop; d=add(d,1)) mp.set(d, mp.has(d)?{l:mp.get(d).l,ov:true}:{l,ov:false});
+  }
+  const years=[...new Set(days.map(d=>d.slice(0,4)))];
+  for(const e of emps){
+    const c={}; for(const [d] of byEmp.get(e.id)) if(isWork(d)){ const k=d.slice(0,7); c[k]=(c[k]||0)+1; }
+    counts[e.id]=c;
+    rests[e.id]={}; for(const y of years) rests[e.id][y]=balance(e,y).rest;
+  }
+  MV.counts=counts; MV.rests=rests;
+  // месечни заглавия
+  const months=[]; days.forEach(d=>{ const k=d.slice(0,7); if(!months.length||months.at(-1).k!==k) months.push({k,n:1}); else months.at(-1).n++; });
+  const y0=wantYM.slice(0,4);
+  let h=`${printHead(`График на отпуските – ${MONTHS[UI.month]} ${UI.year}`)}
+  ${bar3(teamChip(), `<span id="mvTitle">${MONTHS[UI.month]} ${UI.year}</span>`, "")}
+  <div class="card gridwrap mvwrap"><table class="grid mv" id="mgrid"><thead><tr>
+    <th class="sk c-name" rowspan="2">Име на служител</th><th class="sk c-pos" rowspan="2">Длъжност</th><th class="sk c-sum" rowspan="2">Дни<br>месец</th>
+    ${months.map(x=>`<th class="mh ${seasonOf(+x.k.slice(5)-1)[0]}${x.k.endsWith("-01")?" ystart":""}" colspan="${x.n}" data-ym="${x.k}"><span>${MONTHS[+x.k.slice(5)-1]} ${x.k.slice(0,4)}</span></th>`).join("")}
+    <th class="c-rest" rowspan="2">Остатък<br><span id="mvRestY">${y0}</span></th></tr><tr>
+    ${days.map(d=>`<th class="d ${isWeekend(d)?"we":""} ${isHoliday(d)?"hd":""} ${d===today?"td":""} ${d.endsWith("-01")?"mstart":""}${d.endsWith("-01-01")?" ystart":""}" title="${bg(d)}${isHoliday(d)?" – празник":""}">${+d.slice(8)}<small>${WD[dow(d)]}</small></th>`).join("")}
   </tr></thead><tbody>`;
-  const cnt=days.map(()=>0);
-  emps.forEach((e,idx)=>{
-    const col=posColor(e.position), my=lv.filter(l=>l.emp===e.id);
-    let monthDays=0;
+  const cnt=days.map(()=>0), offWhoM=days.map(()=>[]);
+  emps.forEach(e=>{
+    const col=posColor(e.position), mp=byEmp.get(e.id);
     const cells=days.map((d,i)=>{
-      const hit=my.filter(l=>l.start<=d && l.end>=d);
-      const cls=["d", isWeekend(d)?"we":"", isHoliday(d)?"hd":""];
-      if(hit.length){
-        cls.push("lv"); if(hit.length>1) cls.push("ov");
-        if(isWork(d)){ monthDays++; cnt[i]++; }
-        const l=hit[0];
-        return `<td class="${cls.join(" ")}" data-e="${e.id}" data-d="${d}" data-l="${l.id}" style="background:${col}" title="${esc(e.name)}: ${rangeText(l.start,l.end)}${l.note?" – "+esc(l.note):""}"></td>`;
+      const cls=`d${isWeekend(d)?" we":""}${isHoliday(d)?" hd":""}${d.endsWith("-01")?" mstart":""}${d.endsWith("-01-01")?" ystart":""}`;
+      const hit=mp.get(d);
+      if(hit){
+        if(isWork(d)){ cnt[i]++; offWhoM[i].push(e.id); }
+        const l=hit.l;
+        return `<td class="${cls} lv${hit.ov?" ov":""}" data-d="${d}" data-l="${l.id}" style="background:${col}" title="${esc(e.name)}: ${rangeText(l.start,l.end)}${l.note?" – "+esc(l.note):""}"></td>`;
       }
-      return `<td class="${cls.join(" ")}" data-e="${e.id}" data-d="${d}"></td>`;
+      return `<td class="${cls}" data-d="${d}"></td>`;
     }).join("");
-    const rest=(e.allowance??DB.settings.defaultAllowance)-usedDays(e.id,y);
-    h+=`<tr class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-no">${idx+1}</td><td class="sk c-name"><span class="emplink" data-showemp="${e.id}" title="Покажи отпуските на ${esc(e.name)}">${esc(e.name)}</span></td>
-      <td class="sk c-pos"><span style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td><td class="sk c-sum">${monthDays||""}</td>${cells}<td class="c-extra ${rest<0?"neg":""}">${rest}</td></tr>`;
+    const md=counts[e.id][wantYM]||"", rest=rests[e.id][y0];
+    h+=`<tr data-e="${e.id}" class="${e.active===false?"inactive":""} ${myEmp===e.id?"mine":""}"><td class="sk c-name">${nameLink(e.id,e.name)}</td>
+      <td class="sk c-pos">${teamPill(e.position)}</td><td class="sk c-sum" data-mc="${e.id}">${md}</td>${cells}<td class="c-rest ${rest<0?"neg":""}" data-rc="${e.id}">${rest??""}</td></tr>`;
   });
-  h+=`</tbody><tfoot><tr><td class="sk c-no"></td><td class="sk c-name">Отсъстващи (бр. хора)</td><td class="sk c-pos"></td><td class="sk c-sum"></td>
-    ${days.map((d,i)=>`<td class="d ${isWeekend(d)?"we":""} ${isHoliday(d)?"hd":""}">${isWork(d)&&cnt[i]?cnt[i]:""}</td>`).join("")}<td class="c-extra"></td></tr></tfoot></table></div>${printFoot()}`;
+  if(!emps.length) h+=`<tr><td colspan="${days.length+4}" style="padding:24px;text-align:left" class="muted">Няма служители.</td></tr>`;
+  h+=`</tbody><tfoot><tr><td class="sk c-name">Отсъстващи</td><td class="sk c-pos"></td><td class="sk c-sum"></td>
+    ${days.map((d,i)=>`<td class="d${isWeekend(d)?" we":""}${isHoliday(d)?" hd":""}${d.endsWith("-01")?" mstart":""}${d.endsWith("-01-01")?" ystart":""}" ${isWork(d)&&cnt[i]?`data-off="${offWhoM[i].join(",")}" data-head="${WD[dow(d)]}, ${bg(d)}"`:""}>${isWork(d)&&cnt[i]?cnt[i]:""}</td>`).join("")}<td class="c-rest"></td></tr></tfoot></table></div>${printFoot()}`;
   m.innerHTML=h;
-  $("#mPrev").onclick=()=>{ if(UI.month===0){UI.month=11;UI.year--;} else UI.month--; render(); };
-  $("#mNext").onclick=()=>{ if(UI.month===11){UI.month=0;UI.year++;} else UI.month++; render(); };
-  // маркиране с мишката
-  const grid=$("#mgrid"); let drag=null;
+  if(MV.print) return;
+
+  // геометрия на колоните (за заглавието, котвата и плавното придвижване)
+  const g=m.querySelector(".gridwrap"), ths=[...g.querySelectorAll("thead th.d")];
+  MV.days=days; MV.dayX=ths.map(t=>t.offsetLeft);
+  MV.stickyW=ths.length?ths[0].offsetLeft:0;
+  const rc=g.querySelector("thead th.c-rest"); MV.restW=rc?rc.offsetWidth:0;
+  MV.lastYM=wantYM;
+  const idxOf=d=>{ let lo=0,hi=days.length-1; while(lo<hi){ const mid=(lo+hi)>>1; if(days[mid]<d) lo=mid+1; else hi=mid; } return lo; };
+  const target = (!jump && MV.anchor && MV.anchor>=first && MV.anchor<=last) ? MV.anchor : `${wantYM}-01`;
+  g.scrollLeft = MV.dayX[idxOf(target)] - MV.stickyW;
+  MV.anchor=target; MV.anchorYM=wantYM;
+  g._onscroll=()=>monthSync(g);
+  g.querySelectorAll("th.mh").forEach(th=>th.onclick=()=>{ const [yy,mm]=th.dataset.ym.split("-"); monthGo(+yy,+mm-1); });
+
+  // маркиране с мишката (вкл. през границата на месеца – при допиране до ръба таблицата се превърта сама)
+  const grid=$("#mgrid"); let drag=null, auto=null, pt=null;
+  const rowOf=e=>grid.querySelector(`tbody tr[data-e="${e}"]`);
   const clear=()=>grid.querySelectorAll("td.sel").forEach(t=>t.classList.remove("sel"));
-  const paint=()=>{ clear(); const [a,b]=[drag.a,drag.b].sort(); grid.querySelectorAll(`td[data-e="${drag.e}"]`).forEach(t=>{ if(t.dataset.d>=a&&t.dataset.d<=b) t.classList.add("sel"); }); };
+  const paint=()=>{ clear(); const [a,b]=[drag.a,drag.b].sort(); rowOf(drag.e).querySelectorAll("td[data-d]").forEach(t=>{ if(t.dataset.d>=a&&t.dataset.d<=b) t.classList.add("sel"); }); };
+  const pick=td=>{ if(td && td.dataset.d!==drag.b){ drag.b=td.dataset.d; drag.moved=true; paint(); } };
   grid.addEventListener("mousedown",ev=>{
-    const td=ev.target.closest("td[data-d]"); if(!td||ev.button!==0||!canEditEmp(td.dataset.e)) return;
+    const td=ev.target.closest("td[data-d]"); if(!td||ev.button!==0) return;
+    const e=td.parentElement.dataset.e; if(!canEditEmp(e)) return;
     ev.preventDefault();
-    drag={e:td.dataset.e,a:td.dataset.d,b:td.dataset.d,l:td.dataset.l||null,moved:false}; paint();
+    drag={e,a:td.dataset.d,b:td.dataset.d,l:td.dataset.l||null,moved:false}; MV.dragging=true; paint();
   });
   grid.addEventListener("mouseover",ev=>{
-    if(!drag) return; const td=ev.target.closest(`td[data-e="${drag.e}"]`); if(!td) return;
-    if(td.dataset.d!==drag.b){ drag.b=td.dataset.d; drag.moved=true; paint(); }
+    if(!drag) return; const td=ev.target.closest("td[data-d]"); if(!td || td.parentElement.dataset.e!==drag.e) return; pick(td);
   });
+  const edge=()=>{
+    if(!drag||!pt){ auto=null; return; }
+    const r=g.getBoundingClientRect(), L=r.left+MV.stickyW, R=r.right-MV.restW;
+    let v=0; if(pt.x<L+40) v=-Math.ceil((L+40-pt.x)/3); else if(pt.x>R-40) v=Math.ceil((pt.x-(R-40))/3);
+    if(!v){ auto=null; return; }
+    g.scrollLeft+=v;
+    const rr=rowOf(drag.e).getBoundingClientRect();
+    const el=document.elementFromPoint(Math.min(Math.max(pt.x,L+2),R-2), rr.top+rr.height/2);
+    pick(el && el.closest && el.closest("td[data-d]"));
+    auto=requestAnimationFrame(edge);
+  };
+  document.onmousemove=ev=>{ if(!drag) return; pt={x:ev.clientX,y:ev.clientY}; if(!auto) auto=requestAnimationFrame(edge); };
   const up=()=>{
-    if(!drag) return; const d=drag; drag=null;
+    if(!drag) return; const d=drag; drag=null; MV.dragging=false; pt=null;
     if(d.l && !d.moved){ clear(); leaveDialog(DB.leaves.find(l=>l.id===d.l)); return; }
     let [a,b]=[d.a,d.b].sort();
-    // ако е кликнат само почивен ден – не прави нищо
-    if(a===b && !isWork(a)){ clear(); return; }
+    if(a===b && !isWork(a)){ clear(); return; }      // кликнат само почивен ден
     leaveDialog(null,{emp:d.e,start:a,end:b}).then(clear);
   };
   document.onmouseup=up;
+}
+/* при превъртане: заглавието, „Дни месец“ и „Остатък“ следват месеца в средата на екрана */
+function monthSync(g){
+  if(UI.view!=="month" || !MV.days.length) return;
+  const X=MV.dayX, at=x=>{ let lo=0,hi=X.length-1; while(lo<hi){ const mid=(lo+hi+1)>>1; if(X[mid]<=x) lo=mid; else hi=mid-1; } return lo; };
+  const li=at(g.scrollLeft+MV.stickyW+2);
+  MV.anchor=MV.days[li];
+  const ci=at(g.scrollLeft+MV.stickyW+(g.clientWidth-MV.stickyW-MV.restW)/2), dc=MV.days[ci], ym=dc.slice(0,7);
+  if(ym!==MV.lastYM){
+    MV.lastYM=ym; UI.year=+ym.slice(0,4); UI.month=+ym.slice(5)-1; MV.anchorYM=ymKey(UI.year,UI.month);
+    const t=$("#mvTitle"); if(t) t.textContent=`${MONTHS[UI.month]} ${UI.year}`;
+    const ry=$("#mvRestY"); if(ry) ry.textContent=ym.slice(0,4);
+    g.querySelectorAll("td[data-mc]").forEach(td=>{ td.textContent=(MV.counts[td.dataset.mc]||{})[ym]||""; });
+    g.querySelectorAll("td[data-rc]").forEach(td=>{ const v=(MV.rests[td.dataset.rc]||{})[ym.slice(0,4)]; td.textContent=v??""; td.classList.toggle("neg",v<0); });
+  }
+  // близо до края на заредения период – презарежда около текущия месец (позицията се запазва)
+  const vis=Math.ceil((g.clientWidth-MV.stickyW-MV.restW)/30);
+  if(!MV.dragging && (li<40 || li+vis>MV.days.length-40) && UI.year!==MV.win){
+    clearTimeout(MV.t); MV.t=setTimeout(()=>{ if(UI.view==="month" && !MV.dragging && !$("#dlg").open){ MV.win=UI.year; render(); } },120);
+  }
+}
+/* плавно отиване до началото на месец */
+function monthGo(y,m){
+  if(m<0){ m=11; y--; } if(m>11){ m=0; y++; }
+  const g=document.querySelector(".mvwrap"), k=`${ymKey(y,m)}-01`, i=MV.days.indexOf(k);
+  if(!g || i<0){ UI.year=y; UI.month=m; MV.anchorYM=null; render(); return; }
+  smoothScrollTo(g, MV.dayX[i]-MV.stickyW);
 }
 
 /* =========================================================
@@ -707,22 +1014,21 @@ function renderList(m){
   if(UI.filterEmp) rows=rows.filter(l=>l.emp===UI.filterEmp);
   if(UI.q){ const q=UI.q.toLowerCase(); rows=rows.filter(l=>(emp(l.emp)?.name||"").toLowerCase().includes(q)||(l.note||"").toLowerCase().includes(q)); }
   const total=rows.reduce((s,l)=>s+workDays(l.start,l.end,y),0);
-  let h=`${printHead(`Хронология на отпуските ${y}`)}<div class="toolbar"><h2>Отпуски ${y}</h2>
-    <select id="fEmp"><option value="">Всички служители</option>${sortedEmployees().map(e=>`<option value="${e.id}" ${UI.filterEmp===e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>
+  let h=`${printHead(`Хронология на отпуските ${y}`)}${bar3(`${role==="editor"?`<b>Моите отпуски</b>`:`<select id="fEmp"><option value="">Всички служители</option>${sortedEmployees().map(e=>`<option value="${e.id}" ${UI.filterEmp===e.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>`}
     <input type="text" id="fQ" placeholder="Търсене…" value="${esc(UI.q)}" style="width:180px">
-    <span class="muted">${rows.length} записа · ${dni(total)}</span><div class="spacer"></div>
-    <button class="btn" id="csv">Експорт CSV</button></div>
+    <span class="muted">${rows.length} записа · ${dni(total)}</span>`, y, `<button class="btn" id="csv">Експорт CSV</button>`)}
+  ${UI.filterEmp && emp(UI.filterEmp) ? leaveSummary(emp(UI.filterEmp), y) : ""}
   <div class="card"><table class="list"><thead><tr><th>Период</th><th>Служител</th><th>Длъжност</th><th class="num">Раб. дни</th><th>Бележка</th><th class="no-print eo"></th></tr></thead><tbody>`;
   for(const l of rows){
     const e=emp(l.emp)||{name:"(изтрит служител)",position:""}, col=posColor(e.position);
-    h+=`<tr><td>${rangeText(l.start,l.end)}</td><td><span class="emplink" data-showemp="${l.emp}">${esc(e.name)}</span></td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
+    h+=`<tr><td>${rangeText(l.start,l.end)}</td><td>${nameLink(l.emp,e.name)}</td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
       <td class="num">${workDays(l.start,l.end,y)}</td><td class="muted">${esc(l.note)}</td>
       <td class="act no-print eo">${canEditEmp(l.emp)?`<button class="btn small" data-ed="${l.id}">Редакция</button> <button class="btn small danger" data-del="${l.id}">Изтрий</button>`:""}</td></tr>`;
   }
   if(!rows.length) h+=`<tr><td colspan="6" class="muted" style="padding:24px">Няма отпуски за ${y}.</td></tr>`;
   h+=`</tbody></table></div>`;
   m.innerHTML=h;
-  $("#fEmp").onchange=e=>{ UI.filterEmp=e.target.value; render(); };
+  if($("#fEmp")) $("#fEmp").onchange=e=>{ UI.filterEmp=e.target.value; render(); };
   $("#fQ").oninput=e=>{ UI.q=e.target.value; const p=e.target.selectionStart; render(); const i=$("#fQ"); i.focus(); i.setSelectionRange(p,p); };
   m.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>leaveDialog(DB.leaves.find(l=>l.id===b.dataset.ed)));
   m.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteLeave(b.dataset.del));
@@ -731,6 +1037,22 @@ function renderList(m){
     rows.forEach(l=>{ const e=emp(l.emp)||{}; lines.push([bg(l.start),bg(l.end),e.name||"",e.position||"",workDays(l.start,l.end,y),l.note||""]); });
     download(`otpuski-${y}.csv`, "﻿"+lines.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv");
   };
+}
+/* Обобщение „остават N дни“ за един служител и година */
+function leaveSummary(e, y){
+  const b=balance(e,y), c=carryCfg().on, col=posColor(e.position);
+  const part=(n,t,cls="")=>`<div class="ls-p ${cls}"><b>${n}</b><span>${t}</span></div>`;
+  return `<div class="card leavesum">
+    <div class="ls-main ${b.rest<0?"neg":""}"><b>${b.rest}</b><span>${Math.abs(b.rest)===1?"оставащ ден":"оставащи дни"} за ${y}</span></div>
+    <div class="ls-parts">
+      ${part(b.allow,"полагаеми")}
+      ${b.extra?part((b.extra>0?"+":"")+b.extra,"ръчно"+(b.note?` <i title="${esc(b.note)}">ⓘ</i>`:"")):""}
+      ${c?part((b.carried>0?"+":"")+b.carried,"прехвърлени"):""}
+      ${part("= "+b.available,"налични","ls-eq")}
+      ${part("− "+b.used,"използвани")}
+    </div>
+    ${b.note?`<div class="ls-who"><div class="hint">${esc(b.note)}</div></div>`:""}
+  </div>`;
 }
 function deleteLeave(id){
   const l=DB.leaves.find(x=>x.id===id); if(!l) return;
@@ -774,9 +1096,9 @@ function leaveDialog(leave, preset={}){
             ${canEditEmp(l.emp)?`<button type="button" class="btn small danger" data-ovdel="${l.id}">Изтрий този отпуск</button>`:""}</div>`).join("")}</div>`; }
           const e=emp(v.emp); const years=[...new Set([v.start.slice(0,4),v.end.slice(0,4)])];
           for(const y of years){
-            const allow=e.allowance??DB.settings.defaultAllowance;
+            const allow=balance(e,y).available;
             const used=usedDays(v.emp,y)-(leave&&leave.emp===v.emp?workDays(leave.start,leave.end,y):0)+workDays(v.start,v.end,y);
-            if(used>allow) html+=`<div class="msg warn">За ${y} ще станат ${used} дни при полагаеми ${allow} (превишение ${used-allow}).</div>`;
+            if(used>allow) html+=`<div class="msg warn">За ${y} ще станат ${used} дни при налични ${allow} (превишение ${used-allow}).</div>`;
             else html+=`<div class="hint">${y}: използвани ${used} от ${allow} · остават ${allow-used}</div>`;
           }
         }
@@ -830,16 +1152,16 @@ function leaveDialog(leave, preset={}){
    ========================================================= */
 function renderEmps(m){
   const y=String(UI.year), list=sortedEmployees();
-  let h=`<div class="toolbar"><h2>Служители</h2><span class="muted">Използвани / остатък за ${y}</span><div class="spacer"></div><button class="btn primary ao" id="eAdd">+ Служител</button></div>
-  <div class="card"><table class="list"><thead><tr><th>№</th><th>Име</th><th>Длъжност</th><th class="num">Полагаеми</th><th class="num">Използвани ${y}</th><th class="num">Остатък</th><th>Статус</th><th class="ao"></th></tr></thead><tbody>`;
+  let h=`${bar3(`<span class="muted">Използвани / остатък за ${y}</span>`, y, `<button class="btn primary ao" id="eAdd">+ Служител</button>`)}
+  <div class="card"><table class="list"><thead><tr><th>№</th><th>Име</th><th>Длъжност</th><th class="num">Полагаеми ${y}</th>${carryCfg().on?`<th class="num">Прехвърлени</th>`:""}<th class="num">Използвани ${y}</th><th class="num">Остатък</th><th>Статус</th><th class="ao"></th></tr></thead><tbody>`;
   list.forEach((e,i)=>{
-    const col=posColor(e.position), allow=e.allowance??DB.settings.defaultAllowance, used=usedDays(e.id,y), rest=allow-used;
-    h+=`<tr style="${e.active===false?"opacity:.55":""}"><td>${i+1}</td><td><b class="emplink" data-showemp="${e.id}" title="Покажи отпуските">${esc(e.name)}</b></td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
-      <td class="num">${allow}</td><td class="num">${used}</td><td class="num ${rest<0?"neg":""}">${rest}</td><td>${e.active===false?"Неактивен":"Активен"}</td>
+    const col=posColor(e.position), bl=balance(e,y), tipB=esc(balanceTip(bl,y));
+    h+=`<tr style="${e.active===false?"opacity:.55":""}"><td>${i+1}</td><td>${nameLink(e.id,e.name,"b")}</td><td><span class="pill" style="background:${col};color:${textColor(col)}">${esc(e.position)}</span></td>
+      <td class="num" title="${tipB}">${bl.allow+bl.extra}${bl.extra?` <span class="muted" style="font-size:11.5px">(${bl.extra>0?"+":""}${bl.extra} ръчно)</span>`:""}</td>${carryCfg().on?`<td class="num" title="${tipB}">${bl.carried}</td>`:""}<td class="num">${bl.used}</td><td class="num ${bl.rest<0?"neg":""}" title="${tipB}">${bl.rest}</td><td>${e.active===false?"Неактивен":"Активен"}</td>
       <td class="act ao"><button class="btn small" data-up="${e.id}" ${i===0?"disabled":""} title="Нагоре">↑</button> <button class="btn small" data-dn="${e.id}" ${i===list.length-1?"disabled":""} title="Надолу">↓</button>
       <button class="btn small" data-ed="${e.id}">Редакция</button></td></tr>`;
   });
-  if(!list.length) h+=`<tr><td colspan="8" class="muted" style="padding:24px">Все още няма служители.</td></tr>`;
+  if(!list.length) h+=`<tr><td colspan="9" class="muted" style="padding:24px">Все още няма служители.</td></tr>`;
   h+=`</tbody></table></div>`;
   m.innerHTML=h;
   $("#eAdd").onclick=()=>empDialog(null);
@@ -860,19 +1182,44 @@ function empDialog(e){
   f.innerHTML=`<div class="dlg-h">${isNew?"Нов служител":"Редакция на служител"}</div><div class="dlg-b">
     <label>Име и фамилия<input type="text" name="name" value="${esc(E.name)}" required></label>
     <div class="two"><label>Длъжност<select name="position">${DB.positions.map(p=>`<option ${p.name===E.position?"selected":""}>${esc(p.name)}</option>`).join("")}</select></label>
-    <label>Полагаеми дни / година<input type="number" name="allowance" min="0" max="365" value="${E.allowance??20}"></label></div>
+    <label>Полагаеми дни / година (по подразб.)<input type="number" name="allowance" min="0" max="365" value="${E.allowance??20}"></label></div>
+    <fieldset class="yearbox"><legend>Дни за ${UI.year} г.</legend>
+      <div class="two"><label>Полагаеми за ${UI.year}<input type="number" name="yAllow" min="0" max="365" value="${esc(yearRec(E,UI.year).allow??"")}" placeholder="както по подразб."></label>
+      <label>Ръчно добавени дни (+/−)<input type="number" name="yExtra" min="-365" max="365" step="1" value="${esc(yearRec(E,UI.year).extra??"")}" placeholder="0"></label></div>
+      <label>Бележка<input type="text" name="yNote" value="${esc(yearRec(E,UI.year).note??"")}" placeholder="напр. „+2 от минала година“"></label>
+      ${carryCfg().on?`<label>Прехвърлени дни отпреди ${carryCfg().startYear} г.<input type="number" name="opening" min="-365" max="365" value="${esc(E.opening??"")}" placeholder="0"></label>`:""}
+      <div class="calc" id="yCalc"></div>
+      <div class="hint">Друга година – сменете я със стрелките ‹ › над списъка и отворете отново.</div>
+    </fieldset>
     <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" name="active" ${E.active!==false?"checked":""} style="width:auto"> Активен (неактивните се показват само в години, в които имат отпуск)</label>
   </div><div class="dlg-f">${isNew?"":`<button type="button" class="btn danger" id="eDel" style="margin-right:auto" ${has?'disabled title="Има въведени отпуски – маркирайте като неактивен"':""}>Изтрий</button>`}
   <button type="button" class="btn" id="eCancel">Отказ</button><button type="submit" class="btn primary">Запиши</button></div>`;
   $("#eCancel").onclick=()=>dlg.close();
+  const yv=()=>({allow:f.yAllow.value.trim()===""?null:+f.yAllow.value, extra:f.yExtra.value.trim()===""?0:+f.yExtra.value, note:f.yNote.value.trim(),
+                 opening:f.opening?(f.opening.value.trim()===""?0:+f.opening.value):(E.opening||0)});
+  const calc=()=>{   // жив преглед за годината
+    const v=yv(), Y=String(UI.year), tmp={...E, id:E.id||"__new", allowance:+f.allowance.value||0, opening:v.opening, years:{...(E.years||{}), [Y]:{allow:v.allow, extra:v.extra, note:v.note}}};
+    const c=carryCfg(), allow=v.allow??tmp.allowance, used=E.id?usedDays(E.id,Y):0;
+    const carried = !c.on ? 0 : (+Y===+c.startYear ? v.opening : (+Y>+c.startYear && E.id ? balance(E,+Y-1).rest : 0));
+    const av=allow+v.extra+carried;
+    $("#yCalc").innerHTML=`${UI.year}: полагаеми ${allow}${v.extra?` ${v.extra>0?"+":"−"} ${Math.abs(v.extra)} ръчно`:""}${c.on?` + ${carried} прехвърлени`:""} = <b>${av}</b> · използвани ${used} · остават <b class="${av-used<0?"neg":""}">${av-used}</b>`;
+  };
+  f.oninput=calc; calc();
   if(!isNew) $("#eDel").onclick=()=>{ if(confirm(`Да изтрия ли ${e.name}?`)){ dlg.close(); commit(d=>{ d.employees=d.employees.filter(x=>x.id!==e.id); },"Служителят е изтрит"); } };
   f.onsubmit=ev=>{
     ev.preventDefault();
     const v={name:f.name.value.trim(),position:f.position.value,allowance:+f.allowance.value||0,active:f.active.checked};
     if(!v.name) return;
+    const yy=yv(), Y=String(UI.year);
+    const applyYear=x=>{
+      x.years={...(x.years||{})};
+      if(yy.allow===null && !yy.extra && !yy.note) delete x.years[Y];
+      else x.years[Y]={...(yy.allow!==null?{allow:yy.allow}:{}), ...(yy.extra?{extra:yy.extra}:{}), ...(yy.note?{note:yy.note}:{})};
+      if(f.opening) x.opening=yy.opening;
+    };
     dlg.close();
-    if(isNew){ const rec={id:uid(),...v,order:Math.max(0,...DB.employees.map(x=>x.order||0))+1}; commit(d=>{ d.employees.push(rec); },"Служителят е добавен"); }
-    else commit(d=>{ const x=d.employees.find(z=>z.id===e.id); if(x) Object.assign(x,v); },"Записано");
+    if(isNew){ const rec={id:uid(),...v,order:Math.max(0,...DB.employees.map(x=>x.order||0))+1}; applyYear(rec); commit(d=>{ d.employees.push(rec); },"Служителят е добавен"); }
+    else commit(d=>{ const x=d.employees.find(z=>z.id===e.id); if(x){ Object.assign(x,v); applyYear(x); } },"Записано");
   };
   dlg.onclose=null; dlg.showModal(); f.name.focus();
 }
@@ -957,12 +1304,181 @@ function userDialog(u){
 }
 
 /* =========================================================
+   Експорт към Excel (.xlsx) – ExcelJS се зарежда само при нужда
+   ========================================================= */
+const EXCELJS_URLS=["https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js","https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"];
+function exportYears(){
+  const now=new Date().getFullYear(), ys=new Set([now-1,now,now+1,UI.year]);
+  DB.leaves.forEach(l=>{ ys.add(+l.start.slice(0,4)); ys.add(+l.end.slice(0,4)); });
+  return [...ys].sort((a,b)=>b-a);
+}
+async function loadExcelJS(){
+  if(window.ExcelJS) return window.ExcelJS;
+  for(const url of (window.OTPUSKI_EXCELJS_URLS||EXCELJS_URLS)){
+    try{ await new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src=url; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); }); if(window.ExcelJS) return window.ExcelJS; }catch{}
+  }
+  throw new Error("Не успях да заредя модула за Excel. Проверете интернет връзката.");
+}
+async function exportExcel(year){
+  const X=await loadExcelJS(), ys=String(year);
+  const wb=new X.Workbook(); wb.creator="График на отпуските"; wb.created=new Date(); wb.calcProperties.fullCalcOnLoad=true;
+  const weeks=weeksOfYear(ys), emps=employeesForYear(ys), lv=leavesInYear(ys).slice().sort((a,b)=>a.start.localeCompare(b.start));
+  const ARGB=hex=>"FF"+String(hex||"#cccccc").replace("#","").toUpperCase();
+  const fill=hex=>({type:"pattern",pattern:"solid",fgColor:{argb:ARGB(hex)}});
+  const fontOn=hex=>({color:{argb:textColor(hex)==="#fff"?"FFFFFFFF":"FF1D232B"},bold:true,size:9});
+  const thin={style:"thin",color:{argb:"FFBFC5CC"}}, box={top:thin,left:thin,bottom:thin,right:thin};
+  const HEAD=fill("#EEF1F5"), WEEKEND=fill("#ECEEF1"), HOL=fill("#FBE3E1"), CENTER={horizontal:"center",vertical:"middle"};
+  const xd=iso=>{ const [a,b,c]=iso.split("-").map(Number); return new Date(Date.UTC(a,b-1,c)); };
+  const s=DB.settings;
+  // работни дни отпуск по служител и ден (само в избраната година)
+  const off=new Map(emps.map(e=>[e.id,new Set()]));
+  for(const l of lv){ const set=off.get(l.emp); if(!set) continue; for(const d of range(l.start,l.end)) if(d.startsWith(ys+"-") && isWork(d)) set.add(d); }
+  const BL=e=>balance(e,ys), CARRY=carryCfg().on;
+
+  /* ---------- 1) График по седмици (като в досегашния Excel) ---------- */
+  const W=weeks.length, C0=5, CL=C0+W, CC=CARRY?CL+1:null, CR=CL+1+(CARRY?1:0);   // №, Име, Длъжност, Общо, седмици…, Полагаеми, (Прехвърлени), Остатък
+  const ws=wb.addWorksheet(`График ${ys}`,{
+    views:[{state:"frozen",xSplit:4,ySplit:6,zoomScale:90}],
+    pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,
+               margins:{left:0.2,right:0.2,top:0.35,bottom:0.35,header:0.15,footer:0.15},printTitlesRow:"4:6"}});
+  ws.columns=[{width:4},{width:24},{width:11},{width:7},...weeks.map(()=>({width:3.9})),{width:10},...(CARRY?[{width:11}]:[]),{width:9}];
+  ws.getCell(1,1).value=s.company||""; ws.getCell(1,1).font={bold:true,size:11};
+  ws.mergeCells(2,1,2,CR);
+  ws.getCell(2,1).value=`Г Р А Ф И К за използване на годишния платен отпуск от работещите във фирмата през ${ys} г.`;
+  ws.getCell(2,1).font={bold:true,size:13}; ws.getCell(2,1).alignment=CENTER; ws.getRow(2).height=24;
+  // заглавни редове 4–6
+  [["№",1],["Име на служителя",2],["Длъжност",3],["Общо дни",4],["Полагаеми",CL],...(CARRY?[["Прехвърлени",CC]]:[]),["Остатък",CR]].forEach(([t,c])=>{ ws.mergeCells(4,c,6,c); ws.getCell(4,c).value=t; });
+  const spans=[]; weeks.forEach((w,i)=>{ if(!spans.length||spans.at(-1).m!==w.month) spans.push({m:w.month,from:i,to:i}); else spans.at(-1).to=i; });
+  spans.forEach(sp=>{ if(sp.to>sp.from) ws.mergeCells(4,C0+sp.from,4,C0+sp.to); ws.getCell(4,C0+sp.from).value=MONTHS[sp.m]; });
+  weeks.forEach((w,i)=>{ ws.getCell(5,C0+i).value=isoWeek(w.mon); ws.getCell(6,C0+i).value=bgShort(w.mon); });
+  for(let r=4;r<=6;r++){ const row=ws.getRow(r); for(let c=1;c<=CR;c++){ const cl=row.getCell(c); cl.fill=HEAD; cl.border=box; cl.alignment={...CENTER,wrapText:true}; cl.font={bold:r!==6,size:r===6?7:9}; } }
+  weeks.forEach((w,i)=>{ const [,bgc,fgc]=seasonOf(w.month), c=ws.getCell(4,C0+i); c.fill=fill(bgc); c.font={bold:true,size:9,color:{argb:ARGB(fgc)}}; });
+  ws.getRow(4).height=18; ws.getRow(5).height=14; ws.getRow(6).height=26;
+  weeks.forEach((w,i)=>{ ws.getCell(6,C0+i).alignment={...CENTER,textRotation:90}; if(w.hol.length) ws.getCell(6,C0+i).font={size:7,color:{argb:"FFC0392B"},bold:true}; });
+  // служители
+  let r=7;
+  emps.forEach((e,idx)=>{
+    const set=off.get(e.id), col=posColor(e.position), row=ws.getRow(r);
+    row.getCell(1).value=idx+1; row.getCell(2).value=e.name; row.getCell(3).value=e.position;
+    row.getCell(3).fill=fill(col); row.getCell(3).font=fontOn(col);
+    weeks.forEach((w,i)=>{ const n=w.days.filter(d=>set.has(d)).length, c=row.getCell(C0+i); if(n){ c.value=n; c.fill=fill(col); c.font=fontOn(col); } });
+    const wk1=ws.getColumn(C0).letter, wkN=ws.getColumn(C0+W-1).letter;
+    row.getCell(4).value={formula:`SUM(${wk1}${r}:${wkN}${r})`, result:set.size};
+    const bl=BL(e);
+    row.getCell(CL).value=bl.allow+bl.extra; if(bl.extra||bl.note) row.getCell(CL).note=balanceTip(bl,ys);
+    if(CARRY) row.getCell(CC).value=bl.carried;
+    row.getCell(CR).value={formula:`${ws.getColumn(CL).letter}${r}${CARRY?"+"+ws.getColumn(CC).letter+r:""}-D${r}`, result:bl.rest};
+    for(let c=1;c<=CR;c++){ const cl=row.getCell(c); cl.border=box; if(c!==2) cl.alignment=CENTER; if(!cl.font) cl.font={size:9}; }
+    row.getCell(2).font={size:10}; row.getCell(4).font={bold:true,size:10};
+    row.height=17; r++;
+  });
+  // „Отсъстващи“
+  const fr=ws.getRow(r); fr.getCell(2).value="Отсъстващи";
+  weeks.forEach((w,i)=>{ const n=emps.filter(e=>w.days.some(d=>off.get(e.id).has(d))).length; if(n) fr.getCell(C0+i).value=n; });
+  for(let c=1;c<=CR;c++){ const cl=fr.getCell(c); cl.fill=HEAD; cl.border=box; cl.font={bold:true,size:9,color:{argb:"FF555F6B"}}; if(c!==2) cl.alignment=CENTER; }
+  // подпис
+  r+=2; ws.getCell(r,2).value=`Дата: ${bg(todayISO())} г.`;
+  ws.getCell(r,C0+Math.floor(W*0.6)).value=`Утвърдил: ____________ ${s.manager?"/"+s.manager+"/":""} ${s.managerTitle?"("+s.managerTitle+")":""}`;
+  // легенда
+  r+=2;
+  ws.getCell(r,2).value="Екипи:"; ws.getCell(r,2).font={bold:true,size:9};
+  DB.positions.forEach((p,i)=>{ const c=ws.getCell(r,3+i); c.value=p.name; c.fill=fill(p.color); c.font=fontOn(p.color); c.alignment=CENTER; c.border=box; });
+
+  /* ---------- 2) По месеци ---------- */
+  const k=CARRY?1:0, M0=4+k, TOT=M0+12, RST=TOT+1;      // Служител, Длъжност, Полагаеми, (Прехвърлени), 12 месеца, Общо, Остатък
+  const wm=wb.addWorksheet("По месеци",{views:[{state:"frozen",xSplit:3+k,ySplit:3}],pageSetup:{paperSize:9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  wm.columns=[{width:24},{width:12},{width:11},...(CARRY?[{width:12}]:[]),...MONTHS.map(()=>({width:12})),{width:9},{width:10}];
+  wm.mergeCells(1,1,1,RST); wm.getCell(1,1).value=`Използван отпуск по месеци (работни дни) – ${ys} г.`; wm.getCell(1,1).font={bold:true,size:13};
+  ["Служител","Длъжност","Полагаеми",...(CARRY?["Прехвърлени"]:[]),...MONTHS,"Общо","Остатък"].forEach((t,i)=>{ const c=wm.getCell(3,i+1); c.value=t; c.fill=HEAD; c.border=box; c.font={bold:true,size:9}; c.alignment={...CENTER,wrapText:true}; });
+  MONTHS.forEach((_,mi)=>{ const [,bgc,fgc]=seasonOf(mi), c=wm.getCell(3,M0+mi); c.fill=fill(bgc); c.font={bold:true,size:9,color:{argb:ARGB(fgc)}}; });
+  wm.getRow(3).height=28;
+  const Lm=c=>wm.getColumn(c).letter;
+  let rm=4;
+  emps.forEach(e=>{
+    const set=off.get(e.id), col=posColor(e.position), row=wm.getRow(rm), bl=BL(e);
+    row.getCell(1).value=e.name; row.getCell(2).value=e.position; row.getCell(2).fill=fill(col); row.getCell(2).font=fontOn(col);
+    row.getCell(3).value=bl.allow+bl.extra; if(bl.extra||bl.note) row.getCell(3).note=balanceTip(bl,ys);
+    if(CARRY) row.getCell(4).value=bl.carried;
+    MONTHS.forEach((_,mi)=>{ const key=`${ys}-${String(mi+1).padStart(2,"0")}`, n=[...set].filter(d=>d.startsWith(key)).length; if(n) row.getCell(M0+mi).value=n; });
+    row.getCell(TOT).value={formula:`SUM(${Lm(M0)}${rm}:${Lm(M0+11)}${rm})`, result:set.size};
+    row.getCell(RST).value={formula:`C${rm}${CARRY?"+D"+rm:""}-${Lm(TOT)}${rm}`, result:bl.rest};
+    for(let c=1;c<=RST;c++){ const cl=row.getCell(c); cl.border=box; if(c>1) cl.alignment=CENTER; }
+    row.getCell(TOT).font={bold:true}; rm++;
+  });
+  const tm=wm.getRow(rm); tm.getCell(1).value="Общо";
+  for(let c=3;c<=RST;c++) tm.getCell(c).value={formula:`SUM(${Lm(c)}4:${Lm(c)}${rm-1})`};
+  for(let c=1;c<=RST;c++){ const cl=tm.getCell(c); cl.fill=HEAD; cl.border=box; cl.font={bold:true}; if(c>1) cl.alignment=CENTER; }
+
+  /* ---------- 3) Хронология ---------- */
+  const wh=wb.addWorksheet("Хронология",{views:[{state:"frozen",ySplit:1}],pageSetup:{paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  wh.columns=[{header:"№",width:5},{header:"Начало",width:12},{header:"Край",width:12},{header:"Служител",width:24},{header:"Длъжност",width:13.5},{header:`Работни дни (${ys})`,width:12},{header:"Бележка",width:34}];
+  wh.getRow(1).eachCell(c=>{ c.fill=HEAD; c.font={bold:true}; c.border=box; c.alignment={...CENTER,wrapText:true}; }); wh.getRow(1).height=30;
+  lv.forEach((l,i)=>{
+    const e=emp(l.emp)||{name:"(изтрит служител)",position:""}, col=posColor(e.position);
+    const row=wh.addRow([i+1, xd(l.start), xd(l.end), e.name, e.position, workDays(l.start,l.end,ys), l.note||""]);
+    row.getCell(2).numFmt="dd.mm.yyyy"; row.getCell(3).numFmt="dd.mm.yyyy";
+    if(e.position){ row.getCell(5).fill=fill(col); row.getCell(5).font=fontOn(col); }
+    row.eachCell({includeEmpty:true},(c,n)=>{ c.border=box; if(n!==4&&n!==7) c.alignment=CENTER; });
+  });
+  if(lv.length){
+    const tr=wh.addRow(["","","","Общо","",{formula:`SUM(F2:F${lv.length+1})`},""]);
+    tr.eachCell({includeEmpty:true},c=>{ c.font={bold:true}; c.fill=HEAD; c.border=box; }); tr.getCell(6).alignment=CENTER;
+  }
+  wh.autoFilter={from:"A1",to:`G${Math.max(1,lv.length+1)}`};
+
+  /* ---------- 4) Служители – обобщение + всеки отпуск на отделен ред (групирани, могат да се свиват) ---------- */
+  const we=wb.addWorksheet("Служители",{views:[{state:"frozen",ySplit:1}],properties:{outlineProperties:{summaryBelow:false,summaryRight:false}},
+    pageSetup:{paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:"1:1"}});
+  we.columns=[{header:"№",width:5},{header:"Служител",width:29},{header:"Длъжност",width:13.5},{header:"Начало",width:12},{header:"Край",width:12},
+              {header:`Работни дни (${ys})`,width:12},{header:"Бележка",width:28},{header:"Полагаеми",width:12.5},{header:"Ръчно (+/−)",width:12},{header:"Прехвърлени",width:13},{header:`Използвани ${ys}`,width:14.5},{header:"Остатък",width:11},{header:"Статус",width:12}];
+  we.getRow(1).eachCell(c=>{ c.fill=HEAD; c.font={bold:true}; c.border=box; c.alignment={...CENTER,wrapText:true}; }); we.getRow(1).height=30;
+  const SUMROW=fill("#F3F5F8");
+  let re=2;
+  emps.forEach((e,i)=>{
+    const col=posColor(e.position), mine=lv.filter(l=>l.emp===e.id), head=re, n=off.get(e.id).size;
+    const first=head+1, last=head+Math.max(1,mine.length);
+    const row=we.getRow(head);
+    const bl=BL(e);
+    row.values=[i+1, e.name, e.position, null, null, null, bl.note||null, bl.allow, bl.extra, bl.carried,
+      mine.length?{formula:`SUM(F${first}:F${last})`,result:n}:0, {formula:`H${head}+I${head}+J${head}-K${head}`,result:bl.rest}, e.active===false?"Неактивен":"Активен"];
+    for(let c=1;c<=13;c++){ const cl=row.getCell(c); cl.fill=SUMROW; cl.border=box; cl.font={bold:true}; if(c!==2&&c!==7) cl.alignment=CENTER; }
+    row.getCell(3).fill=fill(col); row.getCell(3).font={...fontOn(col),size:10};
+    row.height=19; re++;
+    if(!mine.length){
+      const r0=we.getRow(re); r0.getCell(4).value="— няма отпуски —"; r0.getCell(4).font={italic:true,color:{argb:"FF8A939E"}}; r0.outlineLevel=1;
+      for(let c=1;c<=13;c++) r0.getCell(c).border=box; re++;
+    }
+    mine.forEach(l=>{
+      const r1=we.getRow(re);
+      r1.getCell(4).value=xd(l.start); r1.getCell(4).numFmt="dd.mm.yyyy";
+      r1.getCell(5).value=xd(l.end);   r1.getCell(5).numFmt="dd.mm.yyyy";
+      r1.getCell(6).value=workDays(l.start,l.end,ys);
+      r1.getCell(7).value=l.note||"";
+      r1.outlineLevel=1;
+      for(let c=1;c<=13;c++){ const cl=r1.getCell(c); cl.border=box; if(c>=4&&c<=6) cl.alignment=CENTER; }
+      re++;
+    });
+  });
+  we.properties.outlineLevelRow=1;
+
+  /* ---------- 5) Празници ---------- */
+  const wd=wb.addWorksheet("Празници");
+  wd.columns=[{header:"Дата",width:13},{header:"Ден",width:14}];
+  wd.getRow(1).eachCell(c=>{ c.fill=HEAD; c.font={bold:true}; c.border=box; c.alignment=CENTER; });
+  const DAYS=["неделя","понеделник","вторник","сряда","четвъртък","петък","събота"];
+  [...holidaySet(ys)].sort().forEach(d=>{ const row=wd.addRow([xd(d), DAYS[dow(d)]]); row.getCell(1).numFmt="dd.mm.yyyy"; row.eachCell(c=>{ c.border=box; c.alignment=CENTER; c.fill=HOL; }); });
+
+  const buf=await wb.xlsx.writeBuffer();
+  download(`grafik-otpuski-${ys}.xlsx`, buf, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+}
+
+/* =========================================================
    Изглед: НАСТРОЙКИ
    ========================================================= */
 function renderSettings(m){
   const y=String(UI.year), s=DB.settings;
   const custom=!!DB.holidays[y], hols=[...holidaySet(y)].sort();
-  m.innerHTML=`<div class="toolbar"><h2>Настройки</h2></div><div class="cols">
+  m.innerHTML=`${bar3(`<span class="muted">Празниците и остатъците са за избраната година</span>`, y, "")}<div class="cols">
   <div class="card sec ao"><h3>Фирма и подпис (за печат)</h3>
     <div class="row"><label>Фирма</label><input type="text" id="sCo" value="${esc(s.company)}" style="flex:1"></div>
     <div class="row"><label>Утвърдил</label><input type="text" id="sMg" value="${esc(s.manager)}" style="flex:1"></div>
@@ -982,6 +1498,17 @@ function renderSettings(m){
       <input type="text" data-pn="${i}" value="${esc(p.name)}" style="width:150px">
       <button class="btn small danger" data-pd="${i}" ${DB.employees.some(e=>e.position===p.name)?"disabled title='Има служители с тази длъжност'":""}>Премахни</button></div>`).join("")}
     <div class="row"><button class="btn" id="pAdd">+ Длъжност</button><span class="spacer"></span><button class="btn primary" id="pSave">Запиши</button></div>
+  </div>
+  <div class="card sec ao"><h3>Прехвърляне на неизползвани дни</h3>
+    <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="cOn" ${carryCfg().on?"checked":""} style="width:auto"> Неизползваните дни се прехвърлят в следващата година</label>
+    <div class="row"><label for="cStart">Начална година</label><select id="cStart">${[...new Set([new Date().getFullYear()-2,new Date().getFullYear()-1,new Date().getFullYear(),new Date().getFullYear()+1,+carryCfg().startYear])].sort().map(v=>`<option ${v===+carryCfg().startYear?"selected":""}>${v}</option>`).join("")}</select></div>
+    <p class="hint">От тази година нататък остатъкът се пренася автоматично. Дни отпреди нея се въвеждат за всеки служител в „Служители“ → „Редакция“ (поле „Прехвърлени дни отпреди…“). Ръчно добавени дни за дадена година също са там.</p>
+    <div class="row"><span class="spacer"></span><button class="btn primary" id="cSave">Запиши</button></div>
+  </div>
+  <div class="card sec"><h3>Експорт към Excel</h3>
+    <p class="hint" style="margin-top:0">Файл .xlsx с листове: График (по седмици), По месеци, Хронология, Служители и Празници – с цветовете на екипите и готов за печат.</p>
+    <div class="row"><label for="xYear">Година</label><select id="xYear">${exportYears().map(v=>`<option ${v===+y?"selected":""}>${v}</option>`).join("")}</select>
+      <button class="btn primary" id="xGo">Изтегли Excel (.xlsx)</button></div>
   </div>
   <div class="card sec"><h3>База данни</h3>
     <div class="kv">
@@ -1011,6 +1538,13 @@ function renderSettings(m){
     if(pos.some(p=>!p.name)) return toast("Името на длъжността не може да е празно",true);
     if(new Set(pos.map(p=>p.name)).size!==pos.length) return toast("Има повтарящи се длъжности",true);
     commit(d=>{ for(const p of pos){ const x=d.positions.find(z=>z.name===p.old); if(!x) continue; if(p.name!==p.old) d.employees.forEach(e=>{ if(e.position===p.old) e.position=p.name; }); x.name=p.name; x.color=p.color; } },"Длъжностите са записани");
+  };
+  if($("#cSave")) $("#cSave").onclick=()=>{ const v={on:$("#cOn").checked, startYear:+$("#cStart").value}; commit(d=>{ d.settings.carry=v; }, v.on?"Прехвърлянето е включено":"Прехвърлянето е изключено"); };
+  $("#xGo").onclick=async ev=>{
+    const b=ev.currentTarget, yy=+$("#xYear").value; b.disabled=true; b.textContent="Подготвяне…";
+    try{ await exportExcel(yy); toast(`Изтеглен е графикът за ${yy} г.`); }
+    catch(e){ console.error(e); toast(errText(e),true); }
+    finally{ b.disabled=false; b.textContent="Изтегли Excel (.xlsx)"; }
   };
   $("#dDown").onclick=()=>download(`otpuski-db-${todayISO()}.json`, JSON.stringify(DB,null,1), "application/json");
   $("#dImp").onchange=async ev=>{
